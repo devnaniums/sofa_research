@@ -43,6 +43,14 @@ dt{color:var(--muted)} dd{margin:0;font-variant-numeric:tabular-nums}
 .fit .ok{color:var(--ok)} .fit .warn{color:var(--warn)}
 .why{font-size:13.5px;margin:0}
 .group{grid-column:1/-1;font-family:var(--display);font-weight:500;font-size:20px;margin:8px 0 -6px}
+.movebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.movebar button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.movebar .mv{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.movebar .hint{font-size:12.5px;color:var(--muted)}
+.card.moving svg{touch-action:none;-webkit-user-select:none;user-select:none;outline:2px dashed var(--sofa-edge);outline-offset:4px;border-radius:4px}
+.card.moving .piece{cursor:grab}
+.card.moving .piece:active{cursor:grabbing}
+.livehead{font-weight:600;color:var(--ink);margin-bottom:2px}
 .notes{margin-top:32px;font-size:13.5px;color:var(--muted);max-width:80ch}
 .notes h3{font-family:var(--display);font-weight:500;color:var(--ink);font-size:18px;margin:0 0 6px}
 .notes ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
@@ -50,7 +58,7 @@ dt{color:var(--muted)} dd{margin:0;font-variant-numeric:tabular-nums}
 
 <div class="wrap"><nav style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px;font-size:14px;font-weight:600"><a href="./" style="color:inherit">Layouts</a><span style="opacity:.4">·</span><a href="shortlist.html" style="color:inherit">Sofa shortlist</a></nav>
   <h1>Living, dining &amp; kitchen layouts, 1100 Maxwell</h1>
-  <p class="lede">Each plan is drawn to scale from the dimensions on your floor plan (1 grid square = 1 foot). It covers the east window bay, the living room, the dining area and the kitchen. Fixed pieces stay put in every plan. Only the seating changes, and every seat sits at least 10" off the east windows.</p>
+  <p class="lede">Tap <b>Move furniture</b> on any plan to drag the pieces around with a mouse or a finger. The distances and checks update as you move them, and <b>Reset</b> puts the plan back. Each plan is drawn to scale from the dimensions on your floor plan (1 grid square = 1 foot). It covers the east window bay, the living room, the dining area and the kitchen. Fixed pieces stay put in every plan. Only the seating changes, and every seat sits at least 10" off the east windows.</p>
   <div class="legend">
     <span><i class="sw" style="background:var(--sofa);border-color:var(--sofa-edge)"></i>Seating that changes</span>
     <span><i class="sw" style="background:var(--keep);border-color:var(--keep-edge)"></i>Furniture you keep</span>
@@ -73,7 +81,7 @@ dt{color:var(--muted)} dd{margin:0;font-variant-numeric:tabular-nums}
       <li><b>Sizes you gave:</b> acrylic nesting tables 16" × 13" in the corner of the L, daybed 14" from the bay's south wall, round side table 15" (kept in every layout, at the dining end of the sofa), bar 57" × 22" × 40" h, Yamaha keyboard 53" × 12" (bench drawn about 28" × 14"), dining table 63" × 35", kitchen island 88.5" × 41", coffee table 48" × 20", TV console 62" × 18", pantry 30" wide, sink 29" wide, stove 30" wide, fridge 36" wide, current cream sofa 85" × 36", white tufted daybed 70" × 32".</li>
       <li><b>TV console and centering:</b> the console stays on the south windows, at least 12" from the corner pillar (18" where the layout allows). In every new option the coffee table and TV console are centered on the sofa's seating. For the sectionals that means the open seat run below the chaise, so they slide a bit west. The playhouse and tree are left off because they're temporary.</li>
       <li><b>Dining table:</b> it runs north–south, parallel to the island, and is centered on it. It has 6 chairs: 2 on each long side and 1 at each end. They're drawn tucked in, showing about 6" past the table edge. The dining gaps are measured to those tucked chairs. The table sits 26" from the island (20" from the tucked chairs), moved 4" closer on Nov 29 so the side table keeps 24" to the dining chairs. That's enough to pull a chair out and sit, though not to walk behind someone seated.</li>
-      <li><b>Side table:</b> the 15" round side table sits flush against the dining end of the sofa, and every option aims for 24" from it to the tucked-in dining chairs.</li>
+      <li><b>Side table:</b> the 15" round side table sits flush against the dining end of the sofa, and every option keeps at least 24" from it to the nearest tucked-in dining chair. Distances to the dining chairs are measured to the nearest chair, so a gap can run on a slight diagonal.</li>
       <li><b>Estimated (marked ≈ on the plans):</b> the kitchen cabinet runs. The HVAC unit sits behind the 44.5" wall north of the bay, next to the bar (not a door). Its face is drawn 1.5" behind that wall, matching your 34" from the current sofa. With no door swing to clear, your current sofa sits 42" from the bar (measured). The new options sit 6" closer to the bar, which still leaves a 36" walkway behind the sofa.</li>
       <li><b>From product tags and store sites:</b> André 89" × 35", Rapallo swivel 29" × 29", Gather Wood Base 89" sofa 89" × 38", Drew Small swivel 27" × 32.5" (crateandbarrel.com). Aris 88" × 37.5" and the sectional sizes come from the store signs. The dashed circle around each chair is the space it sweeps when it swivels.</li>
       <li><b>Stove position:</b> it's drawn 37" from the fridge, as you measured. Where the fridge sits along the back wall is read from your video, so the stove's spot is approximate.</li>
@@ -266,7 +274,7 @@ function geom(o){
   return g;
 }
 
-function autoVerdict(o){ const g=geom(o), c=checks(o,g), d=+(Math.floor((DINE_N-g.south)*2+1e-6)/2).toFixed(1);
+function autoVerdict(o){ const g=geom(o), c=checks(o,g), dd=c.find(x=>x.t.startsWith("Seating to dining")), d=dd?dd.t.split(": ")[1].replace('"',''):"";
   const bad=c.filter(x=>x.level==="bad"); if(bad.length && bad.every(x=>x.t.startsWith("Side table"))) return `Fits, but the side table is only ${bad[0].t.split(": ")[1]} from the dining chairs (you want 24").`;
   if(bad.length) return "Doesn't fit.";
   if(o.kind==="sectional") return `Lower priority (has a chaise): ${d}" to the dining chairs.`;
@@ -292,15 +300,15 @@ function checks(o,g){
     add("Chair spin to windows",g.spins[0].cy-g.spins[0].r,lv(g.spins[0].cy-g.spins[0].r,10,10));
     if(o.kind!=="sectional") add("Sofa center to TV center (off by)",Math.abs(g.offset),Math.abs(g.offset)<=8?"ok":"tight");
   }
-  const toSide=DINE_N-(g.side.cy+g.side.r); add("Side table (15\" round) to dining chairs",toSide,lv(toSide,24,24));
-  const toDining=DINE_N-g.south;
+  const DCH=diningChairs(TABLE);
+  const toSide=Math.min(...DCH.map(c=>rectDist(c,g.side.cx,g.side.cy)))-g.side.r; add("Side table (15\" round) to dining chairs",toSide,lv(toSide,24,24));
+  const toDining=Math.min(...g.rects.map(r=>Math.min(...DCH.map(c=>rectGap(r,c)))));
   add("Seating to dining chairs",toDining,lv(toDining,30,24));
   return out;
 }
 
-function plan(o){
-  const PAD={l:22,t:22,r:24,b:26};
-  const svg=el("svg",{viewBox:`${-PAD.l} ${-PAD.t} ${RW+PAD.l+PAD.r} ${SOUTH+PAD.t+PAD.b}`,role:"img","aria-label":`Floor plan with ${o.name}`});
+function drawRoom(svg,o){
+  const E=o.kind==="empty";
   // floor grid clipped to room outline
   const outline=[[BAY.x0,0],[BAY.x1,0],[BAY.x1,BAY.eastStep],[RW,BAY.eastStep],[RW,SOUTH],[0,SOUTH],[0,BAY.westStep],[HV,BAY.westStep],[HV,BAY.nDepth],[BAY.x0,BAY.nDepth]];
   const clipId="c"+Math.random().toString(36).slice(2,8);
@@ -322,7 +330,6 @@ function plan(o){
   svg.append(el("circle",{cx:COL.cx,cy:COL.cy,r:COL.r,fill:css("wall")}));
   svg.append(el("rect",{x:HV-15.5,y:44,width:14,height:26,fill:css("keep"),stroke:css("keep-edge"),"stroke-width":.8}));   // HVAC unit in the bay's north wall
   L(0,KLINE,RW,KLINE,{stroke:css("muted"),"stroke-width":.7,"stroke-dasharray":"4 4"});
-  const E=o.kind==="empty";
   // 10" line in bay
   if(!E) L(BAY.x0,NORTH_GAP,BAY.x1,NORTH_GAP,{stroke:css("glass"),"stroke-width":.6,"stroke-dasharray":"1.5 2.5"});
   const lab=(x,y,t,anchor="middle",rot=0,size=6.5,fill="muted")=>{const a={x,y,"text-anchor":anchor,"font-size":size,fill:css(fill),"font-family":"JetBrains Mono, monospace"};if(rot)a.transform=`rotate(${rot} ${x} ${y})`;svg.append(el("text",a,t));};
@@ -337,6 +344,28 @@ function plan(o){
   lab(HV-9,57,"HVAC","middle",-90,5.5); lab(-5,BAY.westStep+236+21,"hall","middle",-90,5.5);
   // fixed pieces
   const box=(r,style,rot=null)=>{svg.append(el("rect",{x:r.x,y:r.y,width:r.w,height:r.h,...style}));if(r.label){const cx=r.x+r.w/2,cy=r.y+r.h/2;const vertical=rot!=null?rot:(r.h>r.w*1.3);const a={x:cx,y:cy+2,"text-anchor":"middle","font-size":5.5,fill:css("muted"),"font-family":"Inter, sans-serif"};if(vertical)a.transform=`rotate(-90 ${cx} ${cy+2})`;svg.append(el("text",a,r.label));}};
+  box(ISLAND,CAB); box(PANTRY,CAB); lab(PANTRY.x+PANTRY.w/2,PANTRY.y+13,"pantry","middle",0,5.5,"muted"); lab(PANTRY.x+PANTRY.w/2,PANTRY.y+21,"30×32","middle",0,5.5,"muted"); box(ECOUNTER,CAB); box(SCOUNTER,CAB); box(FRIDGE,KEEP);
+  { const sy=PANTRY.y+PANTRY.h+65.5;   // sink starts 65.5" past the pantry edge (measured), 29" wide
+    svg.append(el("rect",{x:RW-20,y:sy,width:16,height:29,rx:2,fill:"none",stroke:css("keep-edge"),"stroke-width":.8}));
+    lab(RW-12,sy+14.5,'sink 29"',"middle",-90,5.5);
+    const dx=RW-28, y0=PANTRY.y+PANTRY.h; L(dx,y0,dx,sy,{stroke:css("ink"),"stroke-width":.6}); [y0,sy].forEach(y=>L(dx-2.5,y,dx+2.5,y,{stroke:css("ink"),"stroke-width":.6}));
+    lab(dx-2,(y0+sy)/2,'65.5" to sink',"middle",-90,5.5,"ink");
+    lab(RW-12,y0+30,"counter 24 deep","middle",-90,5,"muted"); }
+  const STX=FRIDGE.x+FRIDGE.w+37;   // stove starts 37" past the fridge (measured), 30" wide
+  svg.append(el("rect",{x:STX,y:334,width:30,height:24,fill:"none",stroke:css("keep-edge"),"stroke-width":.8}));
+  lab(STX+15,332,'stove 30" (position ≈)',"middle",0,5);
+  { const x0=FRIDGE.x+FRIDGE.w, y=322; L(x0,y,STX,y,{stroke:css("ink"),"stroke-width":.6}); [x0,STX].forEach(x=>L(x,y-2.5,x,y+2.5,{stroke:css("ink"),"stroke-width":.6})); lab((x0+STX)/2,y-2,'37" fridge to stove',"middle",0,5.5,"ink"); }
+  lab(STX+30+(RW-STX-30)/2,348,"counter 24 deep","middle",0,5,"muted");
+  [[STX+8,341],[STX+22,341],[STX+8,352],[STX+22,352]].forEach(([x,y])=>svg.append(el("circle",{cx:x,cy:y,r:3.5,fill:"none",stroke:css("keep-edge"),"stroke-width":.7}))); // range burners
+  const dimV=(x,y1,y2,t,ly=(y1+y2)/2,side=1)=>{ const st={stroke:css("ink"),"stroke-width":.6}; L(x,y1,x,y2,st); [y1,y2].forEach(y=>L(x-2.5,y,x+2.5,y,st)); lab(x-2*side,ly,t,"middle",-90,5.5,"ink"); };
+  const dimH=(x1,x2,y,t)=>{ const st={stroke:css("ink"),"stroke-width":.6}; L(x1,y,x2,y,st); [x1,x2].forEach(x=>L(x,y-2.5,x,y+2.5,st)); lab((x1+x2)/2,y-2,t,"middle",0,5.5,"ink"); };
+  return {L,lab,box,dimV,dimH,E};
+}
+
+function plan(o){
+  const PAD={l:22,t:22,r:24,b:26};
+  const svg=el("svg",{viewBox:`${-PAD.l} ${-PAD.t} ${RW+PAD.l+PAD.r} ${SOUTH+PAD.t+PAD.b}`,role:"img","aria-label":`Floor plan with ${o.name}`});
+  const {L,lab,box,dimV,dimH,E}=drawRoom(svg,o);
   // dining chair zone + chairs
   // 6 chairs, tucked in: 2 per long side, 1 at each end. Drawn under the table so only the tucked edge shows.
   const CW=18, CD=20, T=TUCK;
@@ -354,21 +383,6 @@ function plan(o){
     [y1,y2].forEach(y=>svg.append(el("line",{x1:gx-3,y1:y,x2:gx+3,y2:y,stroke:css("ink"),"stroke-width":.6})));
     const t=el("text",{x:gx-4,y:(y1+y2)/2+2,"text-anchor":"end","font-size":5.5,fill:css("ink"),"font-family":"JetBrains Mono, monospace"},`${ISL_GAP}" table to island`); svg.append(t); }
   }
-  box(ISLAND,CAB); box(PANTRY,CAB); lab(PANTRY.x+PANTRY.w/2,PANTRY.y+13,"pantry","middle",0,5.5,"muted"); lab(PANTRY.x+PANTRY.w/2,PANTRY.y+21,"30×32","middle",0,5.5,"muted"); box(ECOUNTER,CAB); box(SCOUNTER,CAB); box(FRIDGE,KEEP);
-  { const sy=PANTRY.y+PANTRY.h+65.5;   // sink starts 65.5" past the pantry edge (measured), 29" wide
-    svg.append(el("rect",{x:RW-20,y:sy,width:16,height:29,rx:2,fill:"none",stroke:css("keep-edge"),"stroke-width":.8}));
-    lab(RW-12,sy+14.5,'sink 29"',"middle",-90,5.5);
-    const dx=RW-28, y0=PANTRY.y+PANTRY.h; L(dx,y0,dx,sy,{stroke:css("ink"),"stroke-width":.6}); [y0,sy].forEach(y=>L(dx-2.5,y,dx+2.5,y,{stroke:css("ink"),"stroke-width":.6}));
-    lab(dx-2,(y0+sy)/2,'65.5" to sink',"middle",-90,5.5,"ink");
-    lab(RW-12,y0+30,"counter 24 deep","middle",-90,5,"muted"); }
-  const STX=FRIDGE.x+FRIDGE.w+37;   // stove starts 37" past the fridge (measured), 30" wide
-  svg.append(el("rect",{x:STX,y:334,width:30,height:24,fill:"none",stroke:css("keep-edge"),"stroke-width":.8}));
-  lab(STX+15,332,'stove 30" (position ≈)',"middle",0,5);
-  { const x0=FRIDGE.x+FRIDGE.w, y=322; L(x0,y,STX,y,{stroke:css("ink"),"stroke-width":.6}); [x0,STX].forEach(x=>L(x,y-2.5,x,y+2.5,{stroke:css("ink"),"stroke-width":.6})); lab((x0+STX)/2,y-2,'37" fridge to stove',"middle",0,5.5,"ink"); }
-  lab(STX+30+(RW-STX-30)/2,348,"counter 24 deep","middle",0,5,"muted");
-  [[STX+8,341],[STX+22,341],[STX+8,352],[STX+22,352]].forEach(([x,y])=>svg.append(el("circle",{cx:x,cy:y,r:3.5,fill:"none",stroke:css("keep-edge"),"stroke-width":.7}))); // range burners
-  const dimV=(x,y1,y2,t,ly=(y1+y2)/2,side=1)=>{ const st={stroke:css("ink"),"stroke-width":.6}; L(x,y1,x,y2,st); [y1,y2].forEach(y=>L(x-2.5,y,x+2.5,y,st)); lab(x-2*side,ly,t,"middle",-90,5.5,"ink"); };
-  const dimH=(x1,x2,y,t)=>{ const st={stroke:css("ink"),"stroke-width":.6}; L(x1,y,x2,y,st); [x1,x2].forEach(x=>L(x,y-2.5,x,y+2.5,st)); lab((x1+x2)/2,y-2,t,"middle",0,5.5,"ink"); };
   if(E){
     dimH(0,RW,140,'216.5" wall to south windows');
     dimH(0,HV,95,'31.5"'); dimH(HV,BAY.x0,40,'13"'); dimH(BAY.x1,RW,95,'40"'); dimH(BAY.x0,BAY.x1,95,'132" bay');
@@ -417,6 +431,169 @@ function plan(o){
   return {svg,g};
 }
 
+// ---------- Drag-and-drop: move the furniture and the distances update ----------
+// Each card can switch into "move" mode. Pieces become draggable (mouse or touch); the plan and the
+// distance list are recomputed from where the pieces actually are. Built-ins (walls, windows, column,
+// kitchen, island) stay fixed.
+const SNAP=0.5;
+const near=(a,b)=>Math.abs(a-b)<0.01;
+function rectGap(a,b){ const dx=Math.max(a.x-(b.x+b.w),b.x-(a.x+a.w),0), dy=Math.max(a.y-(b.y+b.h),b.y-(a.y+a.h),0); return (dx>0&&dy>0)?Math.hypot(dx,dy):Math.max(dx,dy); }
+function overlap(a,b,eps=0.25){ return a.x<b.x+b.w-eps && b.x<a.x+a.w-eps && a.y<b.y+b.h-eps && b.y<a.y+a.h-eps; }
+function circRect(c,r){ return rectDist(r,c.cx,c.cy)-c.r; }
+const bbox=it=>it.shape==="circle"?{x:it.x-it.r,y:it.y-it.r,w:2*it.r,h:2*it.r}:{x:it.x,y:it.y,w:it.w,h:it.h};
+const parts=it=>it.shape==="poly"?it.parts.map(r=>({x:it.x+r.x,y:it.y+r.y,w:r.w,h:r.h})):[bbox(it)];
+function diningChairs(t){ const CW=18,CD=20,T=TUCK; return [
+  [t.x+10,t.y-T,CW,CD],[t.x+t.w-10-CW,t.y-T,CW,CD],[t.x+10,t.y+t.h+T-CD,CW,CD],[t.x+t.w-10-CW,t.y+t.h+T-CD,CW,CD],
+  [t.x-T,t.y+t.h/2-CW/2,CD,CW],[t.x+t.w+T-CD,t.y+t.h/2-CW/2,CD,CW]].map(([x,y,w,h])=>({x,y,w,h})); }
+
+// Build the movable pieces from the plan the card starts with.
+function sceneFrom(o){
+  const g=geom(o), items=[]; let n=0;
+  const add=it=>{ it.id="p"+(n++); it.group=it.group||it.id; items.push(it); return it; };
+  const seatGroup=(o.kind==="lsec"||o.kind==="contour")?"sectional":null;
+  g.shapes.forEach(s=>{
+    if(s.t==="rect"){
+      const it=add({type:"seat",shape:"rect",x:s.x,y:s.y,w:s.w,h:s.h,label:s.label,rx:(s.extra&&s.extra.rx)||3,group:seatGroup||undefined});
+      const sp=g.spins.find(c=>near(c.cx,s.x+s.w/2)&&near(c.cy,s.y+s.h/2)); if(sp){ it.spin=sp.r; it.type="swivel"; }
+      if(g.sofa&&near(s.x,g.sofa.x)&&near(s.y,g.sofa.y)&&near(s.w,g.sofa.w)&&near(s.h,g.sofa.h)&&!sp) it.sofa=true;
+    } else if(s.t==="poly"){
+      const x0=Math.min(...s.pts.map(p=>p[0])), y0=Math.min(...s.pts.map(p=>p[1]));
+      add({type:"seat",shape:"poly",x:x0,y:y0,w:Math.max(...s.pts.map(p=>p[0]))-x0,h:Math.max(...s.pts.map(p=>p[1]))-y0,
+        pts:s.pts.map(([x,y])=>[x-x0,y-y0]),label:s.label,lx:s.lx-x0,ly:s.ly-y0,sofa:true,parts:[{x:0,y:0,w:o.D,h:o.cw},{x:0,y:0,w:o.d,h:o.Wd}],
+        seat:{x:0,y:o.cw,w:o.d,h:o.Wd-o.cw}});          // the open seat run, used for TV centering and the walkway
+    } else if(s.t==="seam"){
+      const host=items[items.length-1]; (host.seams=host.seams||[]).push([s.x1,s.y1,s.x2,s.y2]);
+    }
+  });
+  if(seatGroup){ const grp=items.filter(i=>i.group==="sectional"); const tv=grp.find(i=>i.h>i.w)||grp[grp.length-1]; tv.sofa=true; }
+  if(!items.some(i=>i.sofa)){ const s=items.filter(i=>i.type==="seat").sort((a,b)=>b.h-a.h)[0]; if(s) s.sofa=true; }
+  (g.extras||[]).forEach(e=>add({type:"keep",shape:"rect",x:e.x,y:e.y,w:e.w,h:e.h,label:e.label}));
+  add({type:"coffee",shape:"rect",...g.ct,label:"coffee 48×20"});
+  add({type:"side",shape:"circle",x:g.side.cx,y:g.side.cy,r:g.side.r,label:"⌀15"});
+  add({type:"console",shape:"rect",...CONSOLE,y:g.tvY,label:"TV console 62×18"});
+  add({type:"bar",shape:"rect",...BAR});
+  const kg="keys"; add({type:"keep",shape:"rect",...KEYS,group:kg}); add({type:"keep",shape:"rect",...BENCH,label:"≈14×28",group:kg});
+  add({type:"dining",shape:"rect",...TABLE});
+  return items;
+}
+
+// Built-in obstacles nothing should overlap.
+const FIXED=[ISLAND,PANTRY,ECOUNTER,SCOUNTER,FRIDGE,{x:COL.cx-COL.r,y:COL.cy-COL.r,w:2*COL.r,h:2*COL.r}];
+const OUTLINE=[[BAY.x0,0],[BAY.x1,0],[BAY.x1,BAY.eastStep],[RW,BAY.eastStep],[RW,SOUTH],[0,SOUTH],[0,BAY.westStep],[HV,BAY.westStep],[HV,BAY.nDepth],[BAY.x0,BAY.nDepth]];
+function inPoly(x,y){ let c=false; for(let i=0,j=OUTLINE.length-1;i<OUTLINE.length;j=i++){ const [xi,yi]=OUTLINE[i],[xj,yj]=OUTLINE[j]; if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi)) c=!c; } return c; }
+function insideRoom(b){ const e=0.3; const pts=[[b.x+e,b.y+e],[b.x+b.w-e,b.y+e],[b.x+e,b.y+b.h-e],[b.x+b.w-e,b.y+b.h-e]];
+  if(!pts.every(([x,y])=>inPoly(x,y))) return false;
+  return !OUTLINE.some(([x,y])=>x>b.x+e&&x<b.x+b.w-e&&y>b.y+e&&y<b.y+b.h-e); }
+// distance from a box to the nearest glass: the bay front, both bay sides and the 40" return
+function glassGap(b){
+  const segs=[[[BAY.x0,0],[BAY.x1,0]],[[BAY.x0,0],[BAY.x0,BAY.nDepth]],[[BAY.x1,0],[BAY.x1,BAY.eastStep]],[[BAY.x1,BAY.eastStep],[RW,BAY.eastStep]]];
+  return Math.min(...segs.map(([[x1,y1],[x2,y2]])=>rectGap(b,{x:Math.min(x1,x2),y:Math.min(y1,y2),w:Math.abs(x2-x1),h:Math.abs(y2-y1)})));
+}
+function seatRun(it){ return it.seat?{x:it.x+it.seat.x,y:it.y+it.seat.y,w:it.seat.w,h:it.seat.h}:bbox(it); }
+
+function liveChecks(o,items){
+  const out=[], fmt=v=>+(Math.floor(v*2+1e-6)/2).toFixed(1), lv=(v,good,ok)=>v>=good?"ok":v>=ok?"tight":"bad";
+  const add=(t,v,level)=>out.push({t:`${t}: ${fmt(v)}"`,level});
+  const seats=items.filter(i=>i.type==="seat"||i.type==="swivel"), sofa=items.find(i=>i.sofa)||seats[0];
+  const bar=items.find(i=>i.type==="bar"), con=items.find(i=>i.type==="console"), side=items.find(i=>i.type==="side"), ct=items.find(i=>i.type==="coffee"), tab=items.find(i=>i.type==="dining");
+  const chairs=diningChairs(tab), sb=seats.flatMap(parts);
+  // problems first: overlaps and pieces outside the room
+  const named=it=>it.type==="seat"?(it.label||"seating"):it.type==="swivel"?"swivel chair":it.type==="coffee"?"coffee table":it.type==="side"?"side table":it.type==="console"?"TV console":it.type==="bar"?"bar":it.type==="dining"?"dining table":(it.label||"piece");
+  const all=items.flatMap(i=>parts(i).map(b=>({it:i,b}))).concat(chairs.map(b=>({it:{group:"dining-chairs",type:"dchair"},b})));
+  all.forEach(({it,b})=>{ if(!insideRoom(b)) out.push({t:`${named(it)} is outside the room or into a wall`,level:"bad"}); });
+  for(let i=0;i<all.length;i++) for(let j=i+1;j<all.length;j++){ const A=all[i],B=all[j];
+    if(A.it.group===B.it.group) continue; if((A.it.type==="dchair"&&B.it.type==="dining")||(B.it.type==="dchair"&&A.it.type==="dining")) continue;
+    if(overlap(A.b,B.b)) out.push({t:`${named(A.it.type==="dchair"?{type:"dining"}:A.it)} overlaps the ${named(B.it.type==="dchair"?{type:"dining"}:B.it)}`,level:"bad"}); }
+  all.forEach(({it,b})=>FIXED.forEach(f=>{ if(overlap(b,f)) out.push({t:`${named(it.type==="dchair"?{type:"dining"}:it)} overlaps the kitchen or column`,level:"bad"}); }));
+  const seen=new Set(); for(let k=out.length-1;k>=0;k--){ if(seen.has(out[k].t)) out.splice(k,1); else seen.add(out[k].t); }
+  // the rules
+  const walk=Math.min(...sb.map(b=>rectGap(b,bar))); add("Walkway between bar and seating",walk,lv(walk,36,30));
+  const glass=Math.min(...sb.map(glassGap)); add("Closest seating to the bay glass",glass,glass>=10?"ok":"bad");
+  const run=seatRun(sofa); add("Sofa front to TV console",con.x-(run.x+run.w),lv(con.x-(run.x+run.w),80,60));
+  add("TV console to corner pillar",con.y-PIL,lv(con.y-PIL,12,12));
+  const off=Math.abs((con.y+con.h/2)-(run.y+run.h/2)); add("Sofa center to TV center (off by)",off,off<=8?"ok":"tight");
+  add("Coffee table to sofa front",rectGap(ct,run),lv(rectGap(ct,run),14,12));
+  items.filter(i=>i.spin).forEach((c,k)=>{ const cc={cx:c.x+c.w/2,cy:c.y+c.h/2,r:c.spin}, tag=items.filter(i=>i.spin).length>1?` ${k+1}`:"";
+    const others=items.filter(i=>i!==c&&i.type!=="dining").map(i=>i.spin?Math.hypot(cc.cx-(i.x+i.w/2),cc.cy-(i.y+i.h/2))-c.spin-i.spin:Math.min(...parts(i).map(r=>circRect(cc,r))));
+    const clear=Math.min(...others); add(`Chair${tag} spin clearance to other furniture`,clear,lv(clear,2,0));
+    const toS=BAY.x1-(c.x+c.w); const southmost=items.filter(i=>i.spin).every(i=>i.x<=c.x); if(c.y<BAY.eastStep&&southmost) add(`Chair${tag} to the bay's south glass`,toS,lv(toS,15,10));
+    const spinIn=Math.min(glassGap({x:cc.cx-cc.r,y:cc.cy-cc.r,w:2*cc.r,h:2*cc.r})+0,999); add(`Chair${tag} spin path to the glass`,spinIn,spinIn>0?"ok":"bad"); });
+  const dSeat=Math.min(...sb.map(b=>Math.min(...chairs.map(c=>rectGap(b,c))))); add("Seating to dining chairs (tucked in)",dSeat,lv(dSeat,30,24));
+  const dSide=Math.min(...chairs.map(c=>circRect({cx:side.x,cy:side.y,r:side.r},c))); add("Side table to dining chairs",dSide,lv(dSide,24,24));
+  add("Dining table to island",rectGap(tab,ISLAND),lv(rectGap(tab,ISLAND),26,24));
+  return out;
+}
+
+function renderLive(svg,o,items){
+  svg.replaceChildren();
+  const {L,lab,box}=drawRoom(svg,o);
+  const st={stroke:css("ink"),"stroke-width":.6};
+  const tab=items.find(i=>i.type==="dining");
+  diningChairs(tab).forEach(c=>svg.append(el("rect",{x:c.x,y:c.y,width:c.w,height:c.h,rx:3,...KEEP,"data-id":tab.id})));
+  items.forEach(it=>{
+    const grp=el("g",{"data-id":it.id,class:"piece"});
+    if(it.spin) grp.append(el("circle",{cx:it.x+it.w/2,cy:it.y+it.h/2,r:it.spin,fill:"none",stroke:css("sofa-edge"),"stroke-width":.8,"stroke-dasharray":"2.5 2"}));
+    const style=(it.type==="seat"||it.type==="swivel")?SEAT:it.type==="dining"?{...KEEP,fill:css("paper"),"stroke-width":1.3}:KEEP;
+    if(it.shape==="rect") grp.append(el("rect",{x:it.x,y:it.y,width:it.w,height:it.h,...style,rx:it.rx||style.rx||1.5}));
+    else if(it.shape==="circle") grp.append(el("circle",{cx:it.x,cy:it.y,r:it.r,...KEEP}));
+    else grp.append(el("polygon",{points:it.pts.map(([x,y])=>`${it.x+x},${it.y+y}`).join(" "),...SEAT}));
+    (it.seams||[]).forEach(([x1,y1,x2,y2])=>grp.append(el("line",{x1,y1,x2,y2,stroke:css("sofa-edge"),"stroke-width":.7,"stroke-dasharray":"2 1.5"})));
+    const label=it.type==="dining"?"dining 63×35":it.type==="bar"?"bar 57×22":it.label;
+    if(label){ const cx=it.shape==="poly"?it.x+it.lx:it.shape==="circle"?it.x:it.x+it.w/2, cy=it.shape==="poly"?it.y+it.ly:it.shape==="circle"?it.y:it.y+it.h/2;
+      const vert=it.shape==="poly"||(it.shape==="rect"&&it.h>it.w*1.3);
+      const a={x:cx,y:cy+2,"text-anchor":"middle","font-size":it.shape==="circle"?4.5:5.5,fill:css((it.type==="seat"||it.type==="swivel")?"ink":"muted"),"font-family":"Inter, sans-serif","pointer-events":"none"};
+      if(vert) a.transform=`rotate(-90 ${cx} ${cy+2})`; grp.append(el("text",a,label)); }
+    svg.append(grp);
+  });
+  // live dimension lines for the distances that matter most
+  const seats=items.filter(i=>i.type==="seat"||i.type==="swivel"), sofa=items.find(i=>i.sofa)||seats[0], bar=items.find(i=>i.type==="bar"), side=items.find(i=>i.type==="side");
+  const sb=seats.flatMap(parts);
+  const dimH=(x1,x2,y,t)=>{ if(Math.abs(x2-x1)<1) return; L(x1,y,x2,y,st); [x1,x2].forEach(x=>L(x,y-2.5,x,y+2.5,st)); lab((x1+x2)/2,y-2,t,"middle",0,5.5,"ink"); };
+  const dimV=(x,y1,y2,t)=>{ if(Math.abs(y2-y1)<1) return; L(x,y1,x,y2,st); [y1,y2].forEach(y=>L(x-2.5,y,x+2.5,y,st)); lab(x-2,(y1+y2)/2,t,"middle",-90,5.5,"ink"); };
+  const f=v=>`${+(Math.floor(v*2+1e-6)/2).toFixed(1)}"`;
+  { const s=bbox(sofa); if(s.x>bar.x+bar.w){ const y=Math.max(bar.y+6,Math.min(bar.y+bar.h-6,s.y+s.h/2)); dimH(bar.x+bar.w,s.x,y,f(s.x-bar.x-bar.w)); } }
+  { const top=sb.reduce((a,b)=>b.y<a.y?b:a); if(top.y>0.5&&top.x+top.w/2>BAY.x0&&top.x+top.w/2<BAY.x1) dimV(top.x+top.w/2,0,top.y,f(top.y)); }
+  { const chairs=diningChairs(tab), topChair=Math.min(...chairs.map(c=>c.y)); const low=sb.reduce((a,b)=>(b.y+b.h)>(a.y+a.h)?b:a);
+    if(topChair>low.y+low.h) dimV(low.x+low.w-6,low.y+low.h,topChair,f(topChair-low.y-low.h));
+    const sBot=side.y+side.r; if(topChair>sBot) dimV(side.x,sBot,topChair,f(topChair-sBot)); }
+  { const t=tab, gx=t.x+t.w/2; if(ISLAND.y>t.y+t.h) dimV(gx,t.y+t.h,ISLAND.y,f(ISLAND.y-t.y-t.h)); }
+  L(140,SOUTH+14,164,SOUTH+14,{stroke:css("ink"),"stroke-width":1.3}); lab(176,SOUTH+16,"2 ft");
+}
+
+function storeKey(o){ return "sofa-layout-moves:"+(o.num||o.name); }
+function saveMoves(o,items){ try{ localStorage.setItem(storeKey(o),JSON.stringify(items.map(i=>[i.x,i.y]))); }catch(e){} }
+function loadMoves(o,items){ try{ const v=JSON.parse(localStorage.getItem(storeKey(o))||"null"); if(Array.isArray(v)&&v.length===items.length){ v.forEach(([x,y],k)=>{ items[k].x=x; items[k].y=y; }); return true; } }catch(e){} return false; }
+function clearMoves(o){ try{ localStorage.removeItem(storeKey(o)); }catch(e){} }
+
+function makeDraggable(card,o,svg,fitEl,verdictEl){
+  if(o.kind==="empty") return;
+  const bar=document.createElement("div"); bar.className="movebar";
+  bar.innerHTML=`<button type="button" class="mv">Move furniture</button><button type="button" class="rs" hidden>Reset</button><span class="hint" hidden>Drag any piece. Distances update as you go.</span>`;
+  card.querySelector(".plan").prepend(bar);
+  const mv=bar.querySelector(".mv"), rs=bar.querySelector(".rs"), hint=bar.querySelector(".hint");
+  const original={svg:svg.cloneNode(true), fit:fitEl.innerHTML, verdict:verdictEl.innerHTML};
+  let items=null, on=false, drag=null;
+  const refresh=()=>{ renderLive(svg,o,items); const c=liveChecks(o,items);
+    fitEl.innerHTML=`<span class="livehead">Live distances for your arrangement</span>`+c.map(x=>`<span class="${x.level==="ok"?"ok":"warn"}">${sym[x.level]} ${x.t}${x.level==="tight"?" (tight)":x.level==="bad"&&/: /.test(x.t)?" (doesn't fit)":""}</span>`).join("");
+    const bad=c.filter(x=>x.level==="bad").length, tight=c.filter(x=>x.level==="tight").length;
+    verdictEl.innerHTML=bad?`Your arrangement has ${bad} problem${bad>1?"s":""} (marked !).`:tight?`Your arrangement fits, with ${tight} tight spot${tight>1?"s":""}.`:"Your arrangement fits every rule."; };
+  const setOn=v=>{ on=v; card.classList.toggle("moving",on); mv.textContent=on?"Done moving":"Move furniture"; hint.hidden=!on; };
+  const start=()=>{ if(!items){ items=sceneFrom(o); if(loadMoves(o,items)){ rs.hidden=false; } } refresh(); rs.hidden=false; };
+  mv.addEventListener("click",()=>{ if(!on){ start(); setOn(true); } else setOn(false); });
+  rs.addEventListener("click",()=>{ clearMoves(o); items=null; svg.replaceChildren(...original.svg.cloneNode(true).childNodes); fitEl.innerHTML=original.fit; verdictEl.innerHTML=original.verdict; rs.hidden=true; setOn(false); });
+  const pt=e=>{ const m=svg.getScreenCTM().inverse(); const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m); return {x:p.x,y:p.y}; };
+  svg.addEventListener("pointerdown",e=>{ if(!on) return; const g=e.target.closest("[data-id]"); if(!g) return;
+    const it=items.find(i=>i.id===g.getAttribute("data-id")); if(!it) return; e.preventDefault();
+    const grp=items.filter(i=>i.group===it.group); drag={grp,start:pt(e),orig:grp.map(i=>[i.x,i.y])}; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener("pointermove",e=>{ if(!drag) return; const p=pt(e);
+    const dx=Math.round((p.x-drag.start.x)/SNAP)*SNAP, dy=Math.round((p.y-drag.start.y)/SNAP)*SNAP;
+    drag.grp.forEach((i,k)=>{ i.x=drag.orig[k][0]+dx; i.y=drag.orig[k][1]+dy; }); refresh(); });
+  const end=()=>{ if(drag){ drag=null; saveMoves(o,items); } };
+  svg.addEventListener("pointerup",end); svg.addEventListener("pointercancel",end);
+  // a card that was rearranged earlier on this device opens in its moved state
+  try{ if(localStorage.getItem(storeKey(o))){ start(); } }catch(e){}
+}
+
 const grid=document.getElementById("grid");
 const sym={ok:"✓",tight:"~",bad:"!"};
 for(const o of options){
@@ -428,6 +605,7 @@ for(const o of options){
   const info=document.createElement("div"); info.className="info";
   info.innerHTML=`<dl><dt>Size</dt><dd>${o.dims}</dd><dt>Price</dt><dd>${o.price}</dd>${o.links?`<dt>Links</dt><dd>${o.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("<br>")}</dd>`:""}</dl><div class="fit" style="margin-top:8px">${lines}</div><p class="why" style="margin-top:8px"><b>${o.verdict||autoVerdict(o)}</b> ${o.why}</p>${o.design?`<p class="why" style="margin-top:6px"><b>Design:</b> ${o.design}</p>`:""}`;
   card.append(info); grid.append(card);
+  makeDraggable(card,o,svg,info.querySelector(".fit"),info.querySelector(".why b"));
 }
 </script>
 
