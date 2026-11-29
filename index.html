@@ -282,11 +282,13 @@ function plan(o){
   const wall={stroke:css("wall"),"stroke-width":3.5,fill:"none","stroke-linecap":"square"};
   const win={stroke:css("glass"),"stroke-width":3,fill:"none"};
   const L=(a,b,c,d,s)=>svg.append(el("line",{x1:a,y1:b,x2:c,y2:d,...s}));
-  L(BAY.x0,0,BAY.x1,0,win);                     // 132" east window
-  L(BAY.x0,0,BAY.x0,34,win); L(BAY.x0,34,BAY.x0,BAY.westStep,wall); L(BAY.x0,BAY.westStep,0,BAY.westStep,wall);
-  L(BAY.x1,0,BAY.x1,BAY.eastStep,win); L(BAY.x1,BAY.eastStep,RW,BAY.eastStep,wall);
-  L(RW,BAY.eastStep,RW,KLINE,win); L(RW,KLINE,RW,333,win); L(RW,333,RW,SOUTH,wall);
-  L(0,BAY.westStep,0,BAY.westStep+236,wall); L(0,BAY.westStep+236+43,0,SOUTH,wall); L(0,SOUTH,RW,SOUTH,wall);   // 236" solid north wall, then the opening to the hall
+  // walls and glass are drawn just outside the room line, so the coordinate is the inside face and wall pieces sit flush
+  const w=1.75, gl=1.5;
+  L(BAY.x0,-gl,BAY.x1,-gl,win);                     // 132" east window
+  L(BAY.x0-gl,0,BAY.x0-gl,34,win); L(BAY.x0-w,34,BAY.x0-w,BAY.westStep,wall); L(BAY.x0,BAY.westStep-w,0,BAY.westStep-w,wall);
+  L(BAY.x1+gl,0,BAY.x1+gl,BAY.eastStep,win); L(BAY.x1,BAY.eastStep-w,RW,BAY.eastStep-w,wall);
+  L(RW+gl,BAY.eastStep,RW+gl,KLINE,win); L(RW+gl,KLINE,RW+gl,333,win); L(RW+w,333,RW+w,SOUTH,wall);
+  L(-w,BAY.westStep,-w,BAY.westStep+236,wall); L(-w,BAY.westStep+236+43,-w,SOUTH,wall); L(0,SOUTH+w,RW,SOUTH+w,wall);   // 236" solid north wall, then the opening to the hall
   svg.append(el("circle",{cx:COL.cx,cy:COL.cy,r:COL.r,fill:css("wall")}));
   svg.append(el("rect",{x:BAY.x0-16,y:44,width:14,height:26,fill:css("keep"),stroke:css("keep-edge"),"stroke-width":.8}));   // HVAC unit in the bay's north wall
   L(0,KLINE,RW,KLINE,{stroke:css("muted"),"stroke-width":.7,"stroke-dasharray":"4 4"});
