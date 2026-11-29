@@ -1,0 +1,392 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Maxwell Living Room Layouts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an architect's sheet set — one plan per card, current layout first, picks after */
+:root{
+  --bg:#f6f5f2; --paper:#ffffff; --ink:#22252a; --muted:#6b6f76; --line:#d9d6cf;
+  --wall:#2b2e33; --glass:#5b8fb9; --sofa:#c9a77c; --sofa-edge:#8a6a43; --keep:#e7e4de; --keep-edge:#a8a49c;
+  --ok:#2f7a4f; --warn:#a86a12; --grid:#efede8;
+  --display:"Fraunces", Georgia, serif; --body:"Inter", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16181b; --paper:#1f2226; --ink:#ecebe7; --muted:#a3a7ad; --line:#363a40;
+  --wall:#d8d6d0; --glass:#7fb0d6; --sofa:#b38f63; --sofa-edge:#e2c39a; --keep:#2c3036; --keep-edge:#5d626a;
+  --ok:#6cc391; --warn:#e0a446; --grid:#25292e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181b; --paper:#1f2226; --ink:#ecebe7; --muted:#a3a7ad; --line:#363a40;
+  --wall:#d8d6d0; --glass:#7fb0d6; --sofa:#b38f63; --sofa-edge:#e2c39a; --keep:#2c3036; --keep-edge:#5d626a;
+  --ok:#6cc391; --warn:#e0a446; --grid:#25292e; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,40px);margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--muted);max-width:70ch;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:14px 22px;margin:20px 0 28px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:16px;height:12px;border-radius:2px;border:1.5px solid}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .plan{min-width:0}
+@media (min-width:860px){.card{display:grid;grid-template-columns:minmax(0,62fr) minmax(280px,38fr);grid-template-areas:"plan head" "plan info";grid-template-rows:auto 1fr;column-gap:28px;row-gap:12px;align-items:start}
+  .card .head{grid-area:head}.card .plan{grid-area:plan}.card .info{grid-area:info}}
+@media (max-width:600px){.card{padding:10px 8px}.card .head,.card .info{padding:0 6px}}
+.card.current{border-style:dashed}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card h2{font-family:var(--display);font-weight:500;font-size:22px;margin:0;line-height:1.2}
+.store{color:var(--muted);font-size:14px}
+svg{width:100%;height:auto;display:block}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:13.5px}
+dt{color:var(--muted)} dd{margin:0;font-variant-numeric:tabular-nums}
+.fit{font-size:13px;display:flex;flex-direction:column;gap:3px}
+.fit .ok{color:var(--ok)} .fit .warn{color:var(--warn)}
+.why{font-size:13.5px;margin:0}
+.group{grid-column:1/-1;font-family:var(--display);font-weight:500;font-size:20px;margin:8px 0 -6px}
+.notes{margin-top:32px;font-size:13.5px;color:var(--muted);max-width:80ch}
+.notes h3{font-family:var(--display);font-weight:500;color:var(--ink);font-size:18px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+</style>
+
+<div class="wrap"><nav style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px;font-size:14px;font-weight:600"><a href="./" style="color:inherit">Layouts</a><span style="opacity:.4">·</span><a href="shortlist.html" style="color:inherit">Sofa shortlist</a></nav>
+  <h1>Living, dining &amp; kitchen layouts, 1100 Maxwell</h1>
+  <p class="lede">Each plan is drawn to scale from the dimensions on your floor plan (1 grid square = 1 foot). It covers the east window bay, the living room, the dining area and the kitchen. Fixed pieces stay put in every plan. Only the seating changes, and every seat sits at least 10" off the east windows.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--sofa);border-color:var(--sofa-edge)"></i>Seating that changes</span>
+    <span><i class="sw" style="background:var(--keep);border-color:var(--keep-edge)"></i>Furniture you keep</span>
+    <span><i class="sw" style="background:var(--grid);border-color:var(--keep-edge)"></i>Kitchen cabinets</span>
+    <span><i class="sw" style="background:transparent;border-color:var(--glass)"></i>Windows</span>
+    <span><i class="sw" style="background:var(--wall);border-color:var(--wall);border-radius:50%;width:12px"></i>20" column</span>
+    <span><i class="sw" style="background:transparent;border-color:var(--sofa-edge);border-style:dashed;border-radius:50%;width:12px"></i>Swivel chair spin path</span>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <div class="notes">
+    <h3>Dimensions used, from the 1100 Maxwell plan</h3>
+    <ul>
+      <li>East window bay: 132" wide. Its north side has a 34" window and then a 45" wall. Its south side has a 38" window.</li>
+      <li>The main room is 32" + 132" + 40" = 204" wide, from the north wall below the step to the south windows.</li>
+      <li>The 20" column stands in the corner where the bay steps out to the south windows, with 3" gaps on both sides. The south window wall runs 144" from there.</li>
+      <li>The north wall runs 236" from the step to the opening into the hall. The dashed kitchen line is drawn at the end of the south window run.</li>
+      <li>Kitchen: the 30"-wide pantry by the windows, the counter with sink along the south windows, the range and fridge counter along the back wall, and the island. Their positions are read from the plan and your photos.</li>
+      <li><b>Room width:</b> the plans use 204" of usable width (32" + 132" + 40"). The floor plan's printed 18'0" (216") includes a baseboard and window lip that jut out about 6" on each side.</li>
+      <li><b>Sizes you gave:</b> acrylic nesting tables 16" × 13" in the corner of the L, daybed 14" from the bay's south wall, round side table 15" (kept in every layout, at the dining end of the sofa), bar 57" × 22" × 40" h, Yamaha keyboard 53" × 12" (bench drawn about 28" × 14"), dining table 63" × 35", kitchen island 88.5" × 41", coffee table 48" × 20", TV console 62" × 18", pantry 30" wide, sink 29" wide, stove 30" wide, fridge 36" wide, current cream sofa 85" × 36", white tufted daybed 70" × 32".</li>
+      <li><b>TV console and centering:</b> the console stays on the south windows, at least 12" from the corner pillar (18" where the layout allows). In every new option the coffee table and TV console are centered on the sofa's seating. For the sectionals that means the open seat run below the chaise, so they slide a bit west. The playhouse and tree are left off because they're temporary.</li>
+      <li><b>Dining table:</b> it runs north–south, parallel to the island, and is centered on it. It has 6 chairs: 2 on each long side and 1 at each end. They're drawn tucked in, showing about 6" past the table edge. The dining gaps are measured to those tucked chairs. The table sits 30" from the island (24" from the tucked chairs). That's enough to pull a chair out, sit, and push it back in, though not to walk behind someone seated.</li>
+      <li><b>Estimated (marked ≈ on the plans):</b> the kitchen cabinet runs. The the HVAC unit is set into the bay's north wall next to the bar (not a door); its face is 2" back from the wall, matching your 34" from the current sofa. With no door swing to clear, your current sofa sits 42" from the bar (measured). The new options sit 6" closer to the bar, which still leaves a 36" walkway behind the sofa.</li>
+      <li><b>From product tags and store sites:</b> André 89" × 35", Rapallo swivel 29" × 29", Gather Wood Base 89" sofa 89" × 38", Drew Small swivel 27" × 32.5" (crateandbarrel.com). Aris 88" × 37.5" and the sectional sizes come from the store signs. The dashed circle around each chair is the space it sweeps when it swivels.</li>
+      <li><b>Stove position:</b> it's drawn 37" from the fridge, as you measured. Where the fridge sits along the back wall is read from your video, so the stove's spot is approximate.</li>
+      <li>Not drawn: the clothes rack, the floor cushions and the trash can, since they move around.</li>
+      <li>A swivel chair's spin path is the corner-to-corner span of the 29" Rapallo, which is 41". Chaise widths aren't printed on the Crate &amp; Barrel signs, so they're drawn at about a third of the overall length.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+// Units: inches. x runs south, y runs west. Origin = north edge of the east bay window line.
+// Main room: north wall x=0 (below the step), south glass x=204. Bay: x 32–164, from y=0 to the step at y=38 (south) / y=79 (north).
+const RW = 204, KLINE = 191, SOUTH = 358;
+const BAY = {x0:32, x1:164, eastStep:38, westStep:79};
+const COL = {cx:191, cy:51, r:10};
+const NORTH_GAP = 10, CT_GAP = 14, BACK_X = 64, NEW_BACK = 58;   // 36" walkway from the bar to the sofa back
+const BAR = {x:0, y:86, w:22, h:57, label:"bar 57×22"};
+const KEYS = {x:0, y:175, w:12, h:53, label:"Yamaha 53×12"};
+const BENCH = {x:14, y:187, w:14, h:28};
+const CONSOLE = {x:186, y:62, w:18, h:62, label:"TV console 62×18"};
+const ISL_GAP = 30;                          // table edge to island: room to pull a chair out and push it back
+const TABLE = {x:66+88.5/2-31.5, y:243-ISL_GAP-35, w:63, h:35, label:"dining 63×35"};   // centered on the island
+const ISLAND = {x:66, y:243, w:88.5, h:41, label:"island 88.5×41"};
+const PANTRY = {x:172, y:191, w:32, h:30, label:""};   // 30" wide (measured), depth estimated
+const ECOUNTER = {x:180, y:221, w:24, h:112, label:""};
+const SCOUNTER = {x:92, y:334, w:112, h:24, label:""};
+const FRIDGE = {x:56, y:328, w:36, h:30, label:"fridge 36×30"};   // 36" wide (measured)
+const TUCK = 6;                             // how far a tucked-in chair shows past the table edge
+const DINE_N = TABLE.y - TUCK;             // east-side dining chairs, tucked in
+const PIL = COL.cy + COL.r;                // west face of the corner pillar
+const TV_MIN = PIL + 12, TV_IDEAL = PIL + 18;   // console top edge: 12" off the pillar at least, 18" preferred
+const CEN_MIN = TV_MIN + CONSOLE.h/2;      // lowest console center that keeps 12"
+const CHAIR = 29, SPIN = Math.hypot(29,29)/2;
+
+const options = [
+  {kind:"current", verdict:"Reference: your room today. Every option below replaces both pieces.", eyebrow:"Today · for reference only, not an option", name:"Your current sofa and daybed", store:"Cream leather sofa + white tufted leather daybed",
+   dims:"Cream 85\" × 36\" (measured) · daybed 70\" × 32\" (measured)", price:"—",
+   why:"The sofa and daybed form an L, with their corners meeting and the nesting tables tucked behind. The daybed sits 19\" off the bay windows."},
+  {kind:"empty", verdict:"Empty room.", eyebrow:"Room only · no furniture", name:"The living room, empty, with dimensions", store:"Walls, windows, column, HVAC and the built-in kitchen",
+   dims:"Room 204\" wide (32\" + 132\" + 40\") · 358\" from the bay window to the kitchen back wall", price:"—",
+   why:"Everything movable is left out: no seating, tables, bar, keyboard or TV console. The island, pantry, counters, fridge, sink and stove stay because they're built in."},
+  {kind:"lsec", group:"Sectional L: one corner sectional, 3 seats facing the TV and 2 along the bay", A:102.5, B:102.5, D:36, Wd:102.5, farLabel:"corner 36×36 + arm sofa 66.5×36", tvLabel:"arm sofa 66.5×36", seams:[[36,0,36,36]],
+   eyebrow:"Sectional L · best fit · 5 seats", name:"Barrett II 3-piece L (102.5\" × 102.5\")", store:"Crate & Barrel",
+   dims:"L 102.5\" × 102.5\" × 30\" h: left-arm apartment sofa 66.5\" × 36\" + corner + right-arm apartment sofa 66.5\" × 36\"", price:"$4,047 for the 3-piece set (pieces: $1,549 + corner + $1,399)",
+   links:[["Barrett II 3-Piece L-Shaped Sectional","https://www.crateandbarrel.com/barrett-ii-3-piece-sectional/s625926"],["Left-arm apartment sofa piece","https://www.crateandbarrel.com/barrett-ii-left-arm-apartment-sofa-sectional-piece/s564994"],["Right-arm apartment sofa piece","https://www.crateandbarrel.com/barrett-ii-right-arm-apartment-sofa-sectional-piece/s563391"]],
+   design:"One collection, so it's consistent. Low (30\") and tailored, with slim track arms and a tight profile. It's more crisp and modern than the rounded Contour and reads lighter, so it suits a smaller room. Only 36\" deep, so it isn't a lounge-style sectional.",
+   why:"The only verified corner sectional that keeps every rule: it's 5\" shorter than the Contour on each leg, so it sits at the full 36\" from the bar and still clears the bay's south wall. Like the Contour, the TV side is the corner seat plus a 2-seat arm sofa."},
+  {kind:"lsec", A:111.5, B:111.5, D:36, Wd:111.5, farLabel:"Laurent leg 111.5×36 (depth ≈)", tvLabel:"Laurent leg 111.5 overall", verdict:"Doesn't fit.",
+   eyebrow:"Sectional L · you asked · doesn't fit", name:"Laurent 3-piece L-shaped wedge (111.5\" × 111.5\")", store:"West Elm",
+   dims:"L 111.5\" × 111.5\" × 32\" h, wedge (angled) corner. West Elm doesn't publish the depth in a form I can read, so it's drawn 36\" deep.", price:"$3,497 (listed by a West Elm reseller; West Elm's own page didn't show a price)",
+   links:[["Laurent 3-Piece L-Shaped Wedge Sectional","https://www.westelm.com/products/laurent-3-piece-l-shaped-wedge-sectional-h12036/"],["Laurent sofa (76\" to 96\")","https://www.westelm.com/products/laurent-sofa-h12182/"]],
+   design:"Soft, rounded bouclé in your store photo, a lovely piece. A wedge corner gives a roomier corner seat but makes the L bigger.",
+   why:"Each leg is 111.5\", and the bay leg has only 104\" between a 36\" walkway and the bay's south wall. To fit, the walkway behind it drops to 28.5\", below the 30\" minimum. Laurent doesn't come in a smaller L."},
+  {kind:"contour", arm:72.5, dp:35.5, cs:35, y0:26, corner:"", armLabel:"72.5×35.5", Wd:107.5, eyebrow:"Sectional L · your idea · 5 seats", name:"Contour 3-piece L (107.5\" × 107.5\")", store:"Crate & Barrel",
+   dims:"L 107.5\" × 107.5\" × 29.25\" h: left-arm sofa 72.5\" × 35.5\" + corner 35\" × 35\" + right-arm sofa 72.5\" × 35.5\"", price:"$4,997 ($1,799 + $1,399 + $1,799)",
+   links:[["Contour 3-Piece L-Shaped Sectional","https://www.crateandbarrel.com/contour-3-piece-l-shaped-sectional-sofa/s134578"],["Left-arm sofa piece","https://www.crateandbarrel.com/contour-left-arm-sofa-sectional-piece/s628919"],["Corner piece","https://www.crateandbarrel.com/contour-corner-chair-sectional-piece/s628920"],["Right-arm sofa piece (sold in the 3-piece set above; its own page didn't load)","https://www.crateandbarrel.com/contour-3-piece-l-shaped-sectional-sofa/s134578"]],
+   design:"One collection, so it's automatically consistent. The rounded, low (29\") shape is softer and more sculptural than your current pieces, and it suits a bouclé fabric. It's visually heavier than a sofa and loveseat, so keep the coffee table light, such as glass or slim legs.", why:"Two arm sofas joined by a corner, like your sofa and daybed today. It just fits: the far arm reaches the bay's south wall, which pushes the L 1.5\" toward the bar, so the walkway behind it is 34.5\" instead of 36\". In exchange, it leaves 38.5\" to the dining chairs."},
+  {kind:"L", group:"Sofa plus a loveseat or two chairs", short:"Axis Classic", Wd:88, d:38, lw:66, ld:38, farShort:"Axis Classic", eyebrow:"Pick 1 · 5 seats · matched set", name:"Axis Classic 3-seat 88\" + Axis Classic 66\" loveseat", store:"Crate & Barrel",
+   dims:"Sofa 88\" × 38\" × 37\" h, 3 seat cushions · loveseat 66\" × 38\" × 37\" h, 2 seat cushions", price:"$2,199 + $1,799 = $3,998",
+   links:[["Axis Classic 3-Seat 88\" Sofa","https://www.crateandbarrel.com/axis-classic-3-seat-sofa-88/s408235"],["Axis Classic 66\" Loveseat","https://www.crateandbarrel.com/axis-classic-66-loveseat/s408149"]],
+   design:"Same collection, so arms, legs, cushions and fabric match exactly. Both are 38\" deep and 37\" tall, so the L reads as one piece. Clean track arms on slim wood legs keep a lot of floor visible, which makes the room feel lighter. 3 cushions on the sofa and 2 on the loveseat give a clear 3 + 2.",
+   why:"The loveseat takes the daybed's spot, 4\" shorter than it but 6\" deeper."},
+  {kind:"L", short:"Gather", Wd:89, d:38, lw:67, ld:38, farShort:"Gather", eyebrow:"Pick 2 · 5 seats · matched set", name:"Gather 89\" sofa + Gather 67\" loveseat", store:"Crate & Barrel",
+   dims:"Sofa 89\" × 38\" · loveseat 67\" × 38\" × 36.5\" h", price:"$1,699 on sale ($1,999) + $1,749 = $3,448",
+   links:[["Gather 89\" Sofa","https://www.crateandbarrel.com/gather-89-sofa/s235895"],["Gather Loveseat","https://www.crateandbarrel.com/gather-loveseat/s285982"]],
+   design:"Same collection again, with softer, more relaxed cushions than the Axis. Same 38\" depth and arm style on both pieces, so it looks like a deliberate set. A good choice if you want it to feel cozier.",
+   why:"The lowest-cost matched set while the sofa is on sale."},
+  {kind:"bay", n:2, short:"Axis Classic", Wd:88, d:38, cw:27, cd:32.5, chair:"Drew Small", eyebrow:"Pick 3 · 5 seats · L with 2 swivels", name:"Axis Classic 3-seat 88\" + 2 Drew Small swivels", store:"Crate & Barrel sofa and chairs",
+   dims:"Sofa 88\" × 38\" × 37\" h · chairs 27\" × 32.5\" × 32.5\" h, side by side as the short leg of the L", price:"$2,199 + 2 × $999 = $4,197",
+   links:[["Axis Classic 3-Seat 88\" Sofa","https://www.crateandbarrel.com/axis-classic-3-seat-sofa-88/s408235"],["Drew Small Swivel Chair","https://www.crateandbarrel.com/drew-small-swivel-chair/f1008471"]],
+   design:"A boxy track-arm sofa with a pair of rounded chairs is a classic designer move: the curves soften the straight lines. Keep the chairs in the same fabric family as the sofa (or one shade deeper) so they read as a set. At 32.5\" tall they sit a little lower than the 37\" sofa, which is right for accent chairs.",
+   why:"A true L: the sofa is the long leg facing the TV, and the two chairs sit side by side as the short leg, fronts lined up, facing the coffee table, the same way your daybed sits today. Each chair can spin a full 360°, with an even 2\" gap between the spin paths, to the bay wall and to the sofa, and 10\" from the glass. The cost: the sofa sits a little closer to the dining table than with a loveseat."},
+  {kind:"bay", n:2, short:"André", Wd:89, d:35, cw:29, cd:29, chair:"Rapallo", eyebrow:"Pick 4 · 5 seats · L with 2 swivels", name:"André 89\" + 2 Rapallo swivels", store:"Room & Board sofa · Crate & Barrel chairs",
+   dims:"Sofa 89\" × 35\" · chairs 29\" × 29\", side by side in the bay", price:"$2,299 (store tag; site shows $2,499) + 2 × $1,599",
+   links:[["André sofas (Room &amp; Board)","https://www.roomandboard.com/catalog/living/sofas-and-loveseats/andre-sofas/10008310"],["Rapallo Wood Swivel Accent Chair","https://www.crateandbarrel.com/rapallo-wood-swivel-accent-chair/f1034781"]], design:"Works in style: the André's wood legs and buttoned back pair well with the Rapallo's oak arms. Both are midcentury in feel and similar in height (31\" and 32\").", why:"Same L: sofa facing the TV, the two Rapallos side by side as the short leg, fronts lined up on the coffee table. Each chair can spin a full 360°, with an even 2\" gap between the spin paths, to the bay wall and to the sofa, and 10\" from the glass."},
+  {kind:"bay", n:2, short:"Laurent", Wd:86, d:35, cw:27, cd:32.5, chair:"Drew Small", eyebrow:"You asked · 5 seats · L with 2 swivels", name:"Laurent 86\" sofa + 2 Drew Small swivels", store:"West Elm sofa · Crate & Barrel chairs",
+   dims:"Sofa 86\" × 35\" × 30.75\" h (Laurent comes 76\" to 96\"; depth and height from a Laurent resale listing, because West Elm's own page won't load its specs for me) · chairs 27\" × 32.5\" × 32.5\" h, side by side as the short leg of the L", price:"Sofa from $1,499 (West Elm's price for the 86\" in fabric; leather $1,999 to $2,699) + 2 × $999 = from $3,497",
+   links:[["Laurent Sofa (76\" to 96\")","https://www.westelm.com/products/laurent-sofa-h12182/"],["Drew Small Swivel Chair","https://www.crateandbarrel.com/drew-small-swivel-chair/f1008471"],["Laurent Swivel Chair (same-collection alternative; size not published in a form I can read)","https://www.westelm.com/products/laurent-swivel-chair-h13881/"]],
+   design:"The Laurent is all soft curves: rounded arms, a pillowy back and a low (30.75\") profile. The Drew Small repeats those curves with its round barrel back, and at 32.5\" tall it sits nearly level with the sofa, so the L reads as one low, sculptural group. Do both in the same ivory bouclé or a close neutral, and let a wood or stone coffee table be the contrast. If you'd rather keep it all West Elm, the Laurent Swivel Chair is the exact match. Check its size in the store before buying, because a chair wider than about 29\" won't spin freely here.",
+   why:"Same conversation L as the other swivel picks: the sofa faces the TV, the two chairs sit side by side in the bay with their fronts lined up on the coffee table. Each has a full 360° spin path with an even 2\" gap between paths, to the bay wall and to the sofa, and 10\" from the glass. It keeps the full 36\" walkway to the bar and 30\" to the dining chairs."},
+  {kind:"sectional", group:"Lower priority: sectionals with a chaise", eyebrow:"Lower priority · has a chaise", short:"Aris", name:"Aris 2-piece chaise sectional", links:[["Aris 2-Piece Bench Sectional with Chaise","https://www.crateandbarrel.com/aris-2-piece-chaise-sectional/f1008668"]], design:"One collection. Bench seat with bolster arms, a calm, simple look. Lower priority because of the chaise.", store:"Crate & Barrel",
+   Wd:109, D:60.5, d:37.5, cw:36, dims:"109\" × 60.5\", regular depth (43.5\" deep option)", price:"$2,898",
+   why:"The chaise sits in the bay where your daybed is now, 12\" off the glass."},
+  {kind:"sectional", eyebrow:"Lower priority · has a chaise", short:"Gather", name:"Gather 2-piece with chaise", links:[["Gather Wood Base 2-Piece Sectional with Chaise","https://www.crateandbarrel.com/gather-wood-base-2-piece-sectional-sofa-with-chaise-lounge/s625165"]], design:"One collection, square track arms on a wood base. Lower priority because of the chaise.", store:"Crate & Barrel",
+   Wd:112.5, D:68, d:38, cw:37.5, dims:"112.5\" × 68\", 38\" regular (43\" deep option)", price:"$2,868 on sale (regular $4,098)",
+   why:"Square track arms on a wood base, the closest in shape to your cream sofa."},
+];
+
+function el(tag, attrs, text){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+const css=v=>`var(--${v})`;
+const KEEP={fill:css("keep"),stroke:css("keep-edge"),"stroke-width":1.1,rx:1.5};
+const CAB={fill:css("grid"),stroke:css("keep-edge"),"stroke-width":1.1};
+const SEAT={fill:css("sofa"),stroke:css("sofa-edge"),"stroke-width":1.6,"stroke-linejoin":"round"};
+
+function rectDist(r, cx, cy){const dx=Math.max(r.x-cx,0,cx-(r.x+r.w));const dy=Math.max(r.y-cy,0,cy-(r.y+r.h));return Math.hypot(dx,dy);}
+
+function geom(o){
+  const bx=o.kind==="current"?BACK_X:NEW_BACK;
+  const g={shapes:[],spins:[],north:Infinity,south:0,rects:[],back:bx};
+  const seat=(x,y,w,h,label,extra={})=>{const r={x,y,w,h};g.shapes.push({t:"rect",...r,label,extra});g.rects.push(r);g.north=Math.min(g.north,y);g.south=Math.max(g.south,y+h);return r;};
+  if(o.kind==="current"){
+    // L: daybed 19" off the east glass; its north-end corner meets the sofa's east-end corner
+    const DBY=19, SY=DBY+32, DBX=BAY.x1-14-70;
+    g.sofa=seat(bx,SY,36,85,"cream sofa 85×36");
+    seat(DBX,DBY,70,32,"daybed 70×32");
+    g.front=bx+36; g.ct={x:g.front+CT_GAP,y:SY+85/2-24,w:20,h:48}; g.tvY=TV_IDEAL;   // coffee table parallel to the cream sofa, centered on it
+    g.extras=[{t:"rect",x:bx,y:SY-13,w:16,h:13,label:"16×13"}];   // nesting tables (measured) in the corner: behind the daybed end, against the sofa   //{t:"rect",x:DBX-19,y:SY-15,w:18,h:14,label:"≈18×14"}];   // acrylic nesting tables behind the corner of the L
+  } else if(o.kind==="contour"){
+    // 3-piece L: corner in the bay's northwest, one arm sofa facing the TV, the other along the far windows
+    const A=o.arm, Dp=o.dp, K=o.cs, x0=BAY.x1-(A+K), y0=o.y0;    // corner K×K + arm A: far arm ends right at the bay's south wall
+    g.back=x0;
+    seat(x0,y0,K,K,"corner 35×35".replace("35×35",`${K}×${K}`).split(" ")[1]);
+    seat(x0+K,y0,A,Dp,`arm sofa ${o.armLabel}`);
+    g.sofa=seat(x0,y0+K,Dp,A,`arm sofa ${o.armLabel}`);
+    g.front=x0+Dp; const C=y0+K+A/2;
+    g.ct={x:g.front+CT_GAP,y:C-24,w:20,h:48};
+    g.tvY=Math.max(TV_MIN,C-CONSOLE.h/2); g.offset=(g.tvY+CONSOLE.h/2)-C; g.farEnd=x0+K+A;
+  } else if(o.kind==="lsec"){
+    // corner L sectional: far leg B along the bay windows, TV leg A facing the TV, both D deep, corner in the bay's northwest
+    const A=o.A, B=o.B, D=o.D, x0=Math.min(NEW_BACK, BAY.x1-2-B);       // keep 2" to the bay's south wall; slide toward the bar only if it must
+    g.back=x0;
+    const y0=Math.max(NORTH_GAP, Math.min(CEN_MIN-(D+A)/2, DINE_N-30-A));  // center the TV on the open seat run, keep 30" to dining if possible
+    seat(x0,y0,B,D,o.farLabel||`${B}" leg`);
+    g.sofa=seat(x0,y0+D,D,A-D,o.tvLabel||`${A}" leg`);
+    (o.seams||[]).forEach(([x1,y1,x2,y2])=>g.shapes.push({t:"seam",x1:x0+x1,y1:y0+y1,x2:x0+x2,y2:y0+y2}));
+    g.front=x0+D; const C=y0+D+(A-D)/2;
+    g.ct={x:g.front+CT_GAP,y:C-24,w:20,h:48};
+    g.tvY=Math.max(TV_MIN,C-CONSOLE.h/2); g.offset=(g.tvY+CONSOLE.h/2)-C; g.farEnd=x0+B; g.y0=y0;
+  } else if(o.kind==="L"){
+    // long sofa on the north facing the TV; far piece(s) in the bay facing west, corner meeting the sofa's east end
+    const front=bx+o.d, sy=Math.min(CEN_MIN-o.Wd/2, DINE_N-30-o.Wd), C=sy+o.Wd/2;
+    g.sofa=seat(bx,sy,o.d,o.Wd,`${o.short} ${o.Wd}×${o.d}`);
+    const fx=front-4, fy=sy-o.ld;
+    if(o.pair){ const gap=4; [0,1].forEach(k=>seat(fx+k*(o.lw+gap),fy,o.lw,o.ld,`${o.lw}×${o.ld}`,{rx:7})); g.farEnd=fx+2*o.lw+gap; }
+    else { seat(fx,fy,o.lw,o.ld,`${o.farShort} ${o.lw}×${o.ld}`); g.farEnd=fx+o.lw; }
+    g.front=front; g.ct={x:front+CT_GAP,y:C-24,w:20,h:48};
+    g.tvY=Math.max(TV_MIN,C-CONSOLE.h/2); g.offset=(g.tvY+CONSOLE.h/2)-C;
+  } else if(o.kind==="sectional"){
+    const x0=bx; const c0=NORTH_GAP+(o.cw+o.Wd)/2; const y0=NORTH_GAP+Math.max(0,CEN_MIN-c0);   // slide west until the TV can center on the open seat run
+    const C=y0+(o.cw+o.Wd)/2; g.tvY=C-CONSOLE.h/2;
+    g.shapes.push({t:"poly",pts:[[x0,y0],[x0+o.D,y0],[x0+o.D,y0+o.cw],[x0+o.d,y0+o.cw],[x0+o.d,y0+o.Wd],[x0,y0+o.Wd]],label:`${o.short} ${o.Wd}×${o.D}`,lx:x0+o.d/2,ly:y0+o.cw+(o.Wd-o.cw)/2});
+    g.rects.push({x:x0,y:y0,w:o.D,h:o.cw},{x:x0,y:y0,w:o.d,h:o.Wd});
+    g.north=y0; g.south=y0+o.Wd; g.front=x0+o.d; g.sofaSpan=[y0,y0+o.Wd];
+    g.ct={x:g.front+CT_GAP,y:C-24,w:20,h:48};
+  } else {
+    // sofa on the north, chairs in the bay facing west; coffee table centered on the sofa
+    const r=Math.hypot(o.cw,o.cd)/2, front=bx+o.d, cy=NORTH_GAP+r;
+    let centers;
+    if(o.n===1){ centers=[[front+CT_GAP+10,cy]]; }
+    else { const gap=2; g.chairGap=gap; const c2=BAY.x1-gap-r; centers=[[c2-2*r-gap,cy],[c2,cy]]; }   // L: chairs side by side, fronts aligned, 2" between spin paths, 2" to the bay wall and 2" to the sofa
+    const need=(dx,clear)=>dx>=clear?-Infinity:Math.sqrt(clear*clear-dx*dx);
+    let minTop=NORTH_GAP;
+    centers.forEach(([cx,cy])=>{ minTop=Math.max(minTop, cy+need(Math.max(0,cx-front),r+2));          // sofa clears the spin
+      const ctx0=front+CT_GAP, ctx1=ctx0+20, dx=Math.max(0,ctx0-cx,cx-ctx1); minTop=Math.max(minTop, cy+need(dx,r+3)+24-o.Wd/2); });   // coffee table clears it too
+    const pref=Math.min(CEN_MIN-o.Wd/2, DINE_N-30-o.Wd);      // center on the TV if that still leaves 30" to dining
+    const sy=Math.max(minTop,pref); const C=sy+o.Wd/2;
+    g.tvY=Math.max(TV_MIN,C-CONSOLE.h/2); g.offset=(g.tvY+CONSOLE.h/2)-C;
+    g.front=front; g.ct={x:front+CT_GAP,y:C-24,w:20,h:48};
+    g.sofa=seat(bx,sy,o.d,o.Wd,`${o.short} ${o.Wd}×${o.d}`);
+    centers.forEach(([cx,cy])=>{g.spins.push({cx,cy,r});seat(cx-o.cw/2,cy-o.cd/2,o.cw,o.cd,`${o.cw}×${o.cd}`,{rx:8});g.north=Math.min(g.north,cy-r);});
+  }
+  // the 15" round side table you're keeping: at the sofa's south (dining-side) end, 1" off the arm, toward the back
+  const sofaEnd=o.kind==="current"?g.sofa.y+g.sofa.h:g.south;
+  g.side={cx:g.back+10,cy:sofaEnd+1+7.5,r:7.5};
+  return g;
+}
+
+function autoVerdict(o){ const g=geom(o), c=checks(o,g), d=+(Math.floor((DINE_N-g.south)*2+1e-6)/2).toFixed(1);
+  if(c.some(x=>x.level==="bad")) return "Doesn't fit.";
+  if(o.kind==="sectional") return `Lower priority (has a chaise): ${d}" to the dining chairs.`;
+  return d>=30?`Fits: ${d}" to the dining chairs.`:`Fits, but tight: ${d}" to the dining chairs.`; }
+function checks(o,g){
+  const out=[]; const add=(t,v,level)=>out.push({t:`${t}: ${+(Math.floor(v*2+1e-6)/2).toFixed(1)}"`,level});
+  const lv=(v,good,ok)=>v>=good?"ok":v>=ok?"tight":"bad";
+  add("Walkway between bar and sofa back",g.back-(BAR.x+BAR.w),lv(g.back-(BAR.x+BAR.w),36,30));
+  add("Sofa back to HVAC",g.back-(BAY.x0-2),"ok");
+  add("Gap to east windows",g.north,g.north>=10?"ok":"bad");
+  add("Seat front to TV console",CONSOLE.x-g.front,lv(CONSOLE.x-g.front,80,60));
+  add("TV console to corner pillar",g.tvY-PIL,lv(g.tvY-PIL,12,12));
+  if(o.kind==="sectional") add("Chaise end to south step / column",Math.min(BAY.x1,COL.cx-COL.r)-(g.back+o.D),lv(Math.min(BAY.x1,COL.cx-COL.r)-(g.back+o.D),18,6));
+  if(o.kind==="L"||o.kind==="contour"||o.kind==="lsec"){ add("Far piece to bay side wall",BAY.x1-g.farEnd,lv(BAY.x1-g.farEnd,2,0)); add("Sofa center to TV center (off by)",Math.abs(g.offset),Math.abs(g.offset)<=8?"ok":"tight"); }
+  if(g.spins.length){
+    const toSofa=Math.min(...g.spins.map(s=>rectDist(g.sofa,s.cx,s.cy)-s.r)), toTable=Math.min(...g.spins.map(s=>rectDist(g.ct,s.cx,s.cy)-s.r));
+    add("Chair spin to sofa",toSofa,lv(toSofa,2,0)); add("Chair spin to coffee table",toTable,lv(toTable,3,0));
+    const s2=g.spins[g.spins.length-1]; add("Chair spin to bay side wall",BAY.x1-(s2.cx+s2.r),lv(BAY.x1-(s2.cx+s2.r),2,0));
+    if(g.spins.length===2) add("Chair spin to chair spin",g.spins[1].cx-g.spins[0].cx-2*g.spins[0].r,lv(g.spins[1].cx-g.spins[0].cx-2*g.spins[0].r,2,0));
+    add("Chair spin to windows",g.spins[0].cy-g.spins[0].r,lv(g.spins[0].cy-g.spins[0].r,10,10));
+    add("Sofa center to TV center (off by)",Math.abs(g.offset),Math.abs(g.offset)<=8?"ok":"tight");
+  }
+  const toSide=DINE_N-(g.side.cy+g.side.r); add("Side table (15\" round) to dining chairs",toSide,lv(toSide,24,12));
+  const toDining=DINE_N-g.south;
+  add("Seating to dining chairs",toDining,lv(toDining,30,24));
+  return out;
+}
+
+function plan(o){
+  const PAD={l:22,t:22,r:24,b:26};
+  const svg=el("svg",{viewBox:`${-PAD.l} ${-PAD.t} ${RW+PAD.l+PAD.r} ${SOUTH+PAD.t+PAD.b}`,role:"img","aria-label":`Floor plan with ${o.name}`});
+  // floor grid clipped to room outline
+  const outline=[[BAY.x0,0],[BAY.x1,0],[BAY.x1,BAY.eastStep],[RW,BAY.eastStep],[RW,SOUTH],[0,SOUTH],[0,BAY.westStep],[BAY.x0,BAY.westStep]];
+  const clipId="c"+Math.random().toString(36).slice(2,8);
+  const defs=el("defs",{}); const cp=el("clipPath",{id:clipId}); cp.append(el("polygon",{points:outline.map(p=>p.join(",")).join(" ")})); defs.append(cp); svg.append(defs);
+  const gg=el("g",{"clip-path":`url(#${clipId})`});
+  for(let x=12;x<RW;x+=12) gg.append(el("line",{x1:x,y1:0,x2:x,y2:SOUTH,stroke:css("grid"),"stroke-width":.6}));
+  for(let y=12;y<SOUTH;y+=12) gg.append(el("line",{x1:0,y1:y,x2:RW,y2:y,stroke:css("grid"),"stroke-width":.6}));
+  svg.append(gg);
+  const wall={stroke:css("wall"),"stroke-width":3.5,fill:"none","stroke-linecap":"square"};
+  const win={stroke:css("glass"),"stroke-width":3,fill:"none"};
+  const L=(a,b,c,d,s)=>svg.append(el("line",{x1:a,y1:b,x2:c,y2:d,...s}));
+  L(BAY.x0,0,BAY.x1,0,win);                     // 132" east window
+  L(BAY.x0,0,BAY.x0,34,win); L(BAY.x0,34,BAY.x0,BAY.westStep,wall); L(BAY.x0,BAY.westStep,0,BAY.westStep,wall);
+  L(BAY.x1,0,BAY.x1,BAY.eastStep,win); L(BAY.x1,BAY.eastStep,RW,BAY.eastStep,wall);
+  L(RW,BAY.eastStep,RW,KLINE,win); L(RW,KLINE,RW,333,win); L(RW,333,RW,SOUTH,wall);
+  L(0,BAY.westStep,0,BAY.westStep+236,wall); L(0,BAY.westStep+236+43,0,SOUTH,wall); L(0,SOUTH,RW,SOUTH,wall);   // 236" solid north wall, then the opening to the hall
+  svg.append(el("circle",{cx:COL.cx,cy:COL.cy,r:COL.r,fill:css("wall")}));
+  svg.append(el("rect",{x:BAY.x0-16,y:44,width:14,height:26,fill:css("keep"),stroke:css("keep-edge"),"stroke-width":.8}));   // HVAC unit in the bay's north wall
+  L(0,KLINE,RW,KLINE,{stroke:css("muted"),"stroke-width":.7,"stroke-dasharray":"4 4"});
+  const E=o.kind==="empty";
+  // 10" line in bay
+  if(!E) L(BAY.x0,NORTH_GAP,BAY.x1,NORTH_GAP,{stroke:css("glass"),"stroke-width":.6,"stroke-dasharray":"1.5 2.5"});
+  const lab=(x,y,t,anchor="middle",rot=0,size=6.5,fill="muted")=>{const a={x,y,"text-anchor":anchor,"font-size":size,fill:css(fill),"font-family":"JetBrains Mono, monospace"};if(rot)a.transform=`rotate(${rot} ${x} ${y})`;svg.append(el("text",a,t));};
+  lab(98,-8,'132" bay window · east');
+  lab(BAY.x0-6,17,'34"',"middle",-90,5.5); lab(BAY.x1+6,19,'38"',"middle",90,5.5);
+  lab(184,BAY.eastStep-4,'40"',"middle",0,5.5);
+  lab(RW+10,118,'144" column to kitchen · south windows',"middle",90,5.5);
+  lab(RW+10,270,"kitchen windows · south","middle",90); lab(-12,-8,"↑ E","middle",0,6.5,"ink");
+  lab(-9,BAY.westStep+118,'236" north wall (step to hall opening)',"middle",-90,5.5);
+  lab(RW-30,KLINE-3,"kitchen","start",0,5);
+  lab(BAY.x0-9,57,"HVAC","middle",-90,5.5); lab(-5,BAY.westStep+236+21.5,"hall","middle",-90,5.5);
+  // fixed pieces
+  const box=(r,style,rot=null)=>{svg.append(el("rect",{x:r.x,y:r.y,width:r.w,height:r.h,...style}));if(r.label){const cx=r.x+r.w/2,cy=r.y+r.h/2;const vertical=rot!=null?rot:(r.h>r.w*1.3);const a={x:cx,y:cy+2,"text-anchor":"middle","font-size":5.5,fill:css("muted"),"font-family":"Inter, sans-serif"};if(vertical)a.transform=`rotate(-90 ${cx} ${cy+2})`;svg.append(el("text",a,r.label));}};
+  // dining chair zone + chairs
+  // 6 chairs, tucked in: 2 per long side, 1 at each end. Drawn under the table so only the tucked edge shows.
+  const CW=18, CD=20, T=TUCK;
+  if(!E){
+  const chairs=[
+    [TABLE.x+10, TABLE.y-T, CW, CD], [TABLE.x+TABLE.w-10-CW, TABLE.y-T, CW, CD],                       // east side
+    [TABLE.x+10, TABLE.y+TABLE.h+T-CD, CW, CD], [TABLE.x+TABLE.w-10-CW, TABLE.y+TABLE.h+T-CD, CW, CD], // west side
+    [TABLE.x-T, TABLE.y+TABLE.h/2-CW/2, CD, CW], [TABLE.x+TABLE.w+T-CD, TABLE.y+TABLE.h/2-CW/2, CD, CW] // ends
+  ];
+  chairs.forEach(([x,y,w,h])=>svg.append(el("rect",{x,y,width:w,height:h,rx:3,...KEEP})));
+  lab(TABLE.x+TABLE.w+16,TABLE.y-2,"6 chairs 18×20","start",0,4.8,"muted");
+  box(TABLE,{...KEEP,fill:css("paper"),"stroke-width":1.3});
+  { const gx=TABLE.x+TABLE.w/2, y1=TABLE.y+TABLE.h, y2=ISLAND.y;   // table-to-island dimension
+    svg.append(el("line",{x1:gx,y1:y1,x2:gx,y2:y2,stroke:css("ink"),"stroke-width":.6}));
+    [y1,y2].forEach(y=>svg.append(el("line",{x1:gx-3,y1:y,x2:gx+3,y2:y,stroke:css("ink"),"stroke-width":.6})));
+    const t=el("text",{x:gx-4,y:(y1+y2)/2+2,"text-anchor":"end","font-size":5.5,fill:css("ink"),"font-family":"JetBrains Mono, monospace"},`${ISL_GAP}" table to island`); svg.append(t); }
+  }
+  box(ISLAND,CAB); box(PANTRY,CAB); lab(PANTRY.x+PANTRY.w/2,PANTRY.y+13,"pantry","middle",0,5.5,"muted"); lab(PANTRY.x+PANTRY.w/2,PANTRY.y+21,"30×32","middle",0,5.5,"muted"); box(ECOUNTER,CAB); box(SCOUNTER,CAB); box(FRIDGE,KEEP);
+  { const sy=PANTRY.y+PANTRY.h+65.5;   // sink starts 65.5" past the pantry edge (measured), 29" wide
+    svg.append(el("rect",{x:184,y:sy,width:16,height:29,rx:2,fill:"none",stroke:css("keep-edge"),"stroke-width":.8}));
+    lab(192,sy+14.5,'sink 29"',"middle",-90,5.5);
+    const dx=176, y0=PANTRY.y+PANTRY.h; L(dx,y0,dx,sy,{stroke:css("ink"),"stroke-width":.6}); [y0,sy].forEach(y=>L(dx-2.5,y,dx+2.5,y,{stroke:css("ink"),"stroke-width":.6}));
+    lab(dx-2,(y0+sy)/2,'65.5" to sink',"middle",-90,5.5,"ink");
+    lab(192,y0+30,"counter 24 deep","middle",-90,5,"muted"); }
+  const STX=FRIDGE.x+FRIDGE.w+37;   // stove starts 37" past the fridge (measured), 30" wide
+  svg.append(el("rect",{x:STX,y:334,width:30,height:24,fill:"none",stroke:css("keep-edge"),"stroke-width":.8}));
+  lab(STX+15,332,'stove 30" (position ≈)',"middle",0,5);
+  { const x0=FRIDGE.x+FRIDGE.w, y=322; L(x0,y,STX,y,{stroke:css("ink"),"stroke-width":.6}); [x0,STX].forEach(x=>L(x,y-2.5,x,y+2.5,{stroke:css("ink"),"stroke-width":.6})); lab((x0+STX)/2,y-2,'37" fridge to stove',"middle",0,5.5,"ink"); }
+  lab(STX+30+(RW-STX-30)/2,348,"counter 24 deep","middle",0,5,"muted");
+  [[STX+8,341],[STX+22,341],[STX+8,352],[STX+22,352]].forEach(([x,y])=>svg.append(el("circle",{cx:x,cy:y,r:3.5,fill:"none",stroke:css("keep-edge"),"stroke-width":.7}))); // range burners
+  const dimV=(x,y1,y2,t,ly=(y1+y2)/2,side=1)=>{ const st={stroke:css("ink"),"stroke-width":.6}; L(x,y1,x,y2,st); [y1,y2].forEach(y=>L(x-2.5,y,x+2.5,y,st)); lab(x-2*side,ly,t,"middle",-90,5.5,"ink"); };
+  const dimH=(x1,x2,y,t)=>{ const st={stroke:css("ink"),"stroke-width":.6}; L(x1,y,x2,y,st); [x1,x2].forEach(x=>L(x,y-2.5,x,y+2.5,st)); lab((x1+x2)/2,y-2,t,"middle",0,5.5,"ink"); };
+  if(E){
+    dimH(0,RW,140,'204" wall to south windows');
+    dimH(0,BAY.x0,95,'32"'); dimH(BAY.x1,RW,95,'40"'); dimH(BAY.x0,BAY.x1,95,'132" bay');
+    dimV(45,0,SOUTH,'358" bay window to back wall',240);
+    dimV(38,0,BAY.westStep,'79"',20); lab(BAY.x0+17,57,'45" wall',"start",0,5,"muted");
+    dimV(150,0,KLINE,'191" to kitchen',166);
+    dimV(14,BAY.westStep+236,BAY.westStep+236+43,'43" opening',undefined,-3);
+    lab(COL.cx-4,COL.cy+18,'⌀20 column',"middle",0,5,"muted");
+    lab(BAY.x0-9,57,"","middle");
+    return {svg,g:null};
+  }
+  box(BAR,KEEP,true); box(KEYS,KEEP,true); box({...BENCH,label:"≈14×28"},KEEP,true);
+  box({...CONSOLE,y:geom(o).tvY},KEEP,true);
+  // seating
+  const g=geom(o);
+  g.spins.forEach(s=>svg.append(el("circle",{cx:s.cx,cy:s.cy,r:s.r,fill:"none",stroke:css("sofa-edge"),"stroke-width":.8,"stroke-dasharray":"2.5 2"})));
+  g.shapes.forEach(s=>{
+    if(s.t==="rect"){svg.append(el("rect",{x:s.x,y:s.y,width:s.w,height:s.h,rx:(s.extra&&s.extra.rx)||3,...SEAT}));
+      if(s.label){const cx=s.x+s.w/2,cy=s.y+s.h/2;const a={x:cx,y:cy+2,"text-anchor":"middle","font-size":5.5,fill:css("ink"),"font-family":"Inter, sans-serif"};if(s.h>s.w)a.transform=`rotate(-90 ${cx} ${cy+2})`;svg.append(el("text",a,s.label));}}
+    else if(s.t==="seam"){svg.append(el("line",{x1:s.x1,y1:s.y1,x2:s.x2,y2:s.y2,stroke:css("sofa-edge"),"stroke-width":.7,"stroke-dasharray":"2 1.5"}));}
+    else{svg.append(el("polygon",{points:s.pts.map(p=>p.join(",")).join(" "),...SEAT}));
+      svg.append(el("text",{x:s.lx,y:s.ly+2,"text-anchor":"middle","font-size":5.5,fill:css("ink"),"font-family":"Inter, sans-serif",transform:`rotate(-90 ${s.lx} ${s.ly+2})`},s.label));}
+  });
+  (g.extras||[]).forEach(e=>{ if(e.t==="circle"){ svg.append(el("circle",{cx:e.cx,cy:e.cy,r:e.r,...KEEP})); if(e.label) lab(e.cx,e.cy+2,e.label,"middle",0,5,"muted"); } else box({x:e.x,y:e.y,w:e.w,h:e.h,label:e.label},KEEP,false); });
+  const ct=g.ct; box({...ct,label:"coffee 48×20"},KEEP,ct.h>ct.w);
+  svg.append(el("circle",{cx:g.side.cx,cy:g.side.cy,r:g.side.r,...KEEP})); lab(g.side.cx,g.side.cy+1.5,"⌀15","middle",0,4.5,"muted"); lab(g.side.cx+g.side.r+2,g.side.cy+2,"side table","start",0,4.5,"muted");
+  if(o.kind==="current"){ const DBX0=BAY.x1-14-70, x=DBX0+50, y1=19; L(x,0,x,y1,{stroke:css("ink"),"stroke-width":.6}); [0,y1].forEach(y=>L(x-3,y,x+3,y,{stroke:css("ink"),"stroke-width":.6})); lab(x+3,y1/2+2,'19"',"start",0,5.5,"ink");
+    const dx0=DBX0+70, yy=27; L(dx0,yy,BAY.x1,yy,{stroke:css("ink"),"stroke-width":.6}); [dx0,BAY.x1].forEach(xx=>L(xx,yy-2.5,xx,yy+2.5,{stroke:css("ink"),"stroke-width":.6})); lab((dx0+BAY.x1)/2,yy-2,'14"',"middle",0,5.5,"ink"); }
+  if(o.Wd){const sy=o.kind==="sectional"?g.sofaSpan[0]:o.kind==="contour"?o.y0:o.kind==="lsec"?g.y0:g.sofa.y; L(g.back-5,sy,g.back-5,sy+o.Wd,{stroke:css("ink"),"stroke-width":.6}); lab(g.back-8,sy+o.Wd/2,`${o.Wd}"`,"middle",-90,5.5,"ink");}
+  if(o.kind==="lsec") lab(g.back+o.B/2,g.y0-3,`${o.B}"`,"middle",0,5.5,"ink");
+  { const dim=(x1,x2,y,v,t)=>{ const st={stroke:css("ink"),"stroke-width":.6}; L(x1,y,x2,y,st); [x1,x2].forEach(x=>L(x,y-2.5,x,y+2.5,st)); const mx=Math.min((x1+x2)/2,x2-12); lab(mx,y-2,v,"middle",0,5.5,"ink"); lab(mx,y+6,t,"middle",0,4.5,"ink"); };
+    const by=BAR.y+BAR.h-7; dim(BAR.x+BAR.w,g.back,by,`${+(g.back-BAR.x-BAR.w).toFixed(1)}"`,"bar");
+    const hy=63; dim(BAY.x0-2,g.back,hy,`${+(g.back-(BAY.x0-2)).toFixed(1)}"`,"HVAC");
+    L(g.back,Math.min(hy,by)-4,g.back,Math.max(hy,by)+4,{stroke:css("ink"),"stroke-width":.4,"stroke-dasharray":"1.5 1.5"}); }
+  if(o.kind==="sectional") lab(g.back+o.D/2,g.sofaSpan[0]+o.cw+7,`${o.D}"`,"middle",0,5.5,"ink");
+  L(140,SOUTH+14,164,SOUTH+14,{stroke:css("ink"),"stroke-width":1.3}); lab(176,SOUTH+16,"2 ft");
+  lab(50,SOUTH+16,'204" wide');
+  return {svg,g};
+}
+
+const grid=document.getElementById("grid");
+const sym={ok:"✓",tight:"~",bad:"!"};
+for(const o of options){
+  if(o.group){ const h=document.createElement("h3"); h.className="group"; h.textContent=o.group; grid.append(h); }
+  const card=document.createElement("article"); card.className="card"+(o.kind==="current"?" current":"");
+  card.innerHTML=`<div class="head"><div class="eyebrow">${o.eyebrow}</div><h2>${o.name}</h2><div class="store">${o.store}</div></div>`;
+  const {svg,g}=plan(o); const pw=document.createElement("div"); pw.className="plan"; pw.append(svg); card.append(pw);
+  const lines=o.kind==="empty"?"":checks(o,g).map(c=>`<span class="${c.level==="ok"?"ok":"warn"}">${sym[c.level]} ${c.t}${c.level==="tight"?" (tight)":c.level==="bad"?" (doesn't fit)":""}</span>`).join("");
+  const info=document.createElement("div"); info.className="info";
+  info.innerHTML=`<dl><dt>Size</dt><dd>${o.dims}</dd><dt>Price</dt><dd>${o.price}</dd>${o.links?`<dt>Links</dt><dd>${o.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join("<br>")}</dd>`:""}</dl><div class="fit" style="margin-top:8px">${lines}</div><p class="why" style="margin-top:8px"><b>${o.verdict||autoVerdict(o)}</b> ${o.why}</p>${o.design?`<p class="why" style="margin-top:6px"><b>Design:</b> ${o.design}</p>`:""}`;
+  card.append(info); grid.append(card);
+}
+</script>
+
+</body></html>
