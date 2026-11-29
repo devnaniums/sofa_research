@@ -144,6 +144,11 @@ const options = [
    links:[["Laurent Sofa (76\" to 96\")","https://www.westelm.com/products/laurent-sofa-h12182/"],["Drew Small Swivel Chair","https://www.crateandbarrel.com/drew-small-swivel-chair/f1008471"],["Laurent Swivel Chair (same-collection alternative; size not published in a form I can read)","https://www.westelm.com/products/laurent-swivel-chair-h13881/"]],
    design:"The Laurent is all soft curves: rounded arms, a pillowy back and a low (30.75\") profile. The Drew Small repeats those curves with its round barrel back, and at 32.5\" tall it sits nearly level with the sofa, so the L reads as one low, sculptural group. Do both in the same ivory bouclé or a close neutral, and let a wood or stone coffee table be the contrast. If you'd rather keep it all West Elm, the Laurent Swivel Chair is the exact match. Check its size in the store before buying, because a chair wider than about 29\" won't spin freely here.",
    why:"Same conversation L as the other swivel picks: the sofa faces the TV, the two chairs sit side by side in the bay with their fronts lined up on the coffee table. Each has a full 360° spin path with a 2\" gap between paths and to the sofa (3.5\" for the Laurent), and 16\" to the bay's south side, and 10\" from the glass. It keeps the full 36\" walkway to the bar and 30\" to the dining chairs."},
+  {kind:"sectional", group:"Your pick: Contour chaise sectional plus one swivel", sw:{w:27,d:32.5,name:"Drew Small"}, bodyGap:15, eyebrow:"5 seats · chaise + 1 swivel", verdict:"Fits: 31.5\" to the dining chairs.", short:"Contour", num:"Option 11", name:"Contour 2-piece left-arm chaise sectional (115\") + 1 Drew Small swivel", store:"Crate & Barrel",
+   Wd:115, D:66, d:35.5, cw:42.5, dims:"Sectional 115\" × 66\" × 29.25\" h: left-arm chaise 42.5\" × 66\" + right-arm sofa about 72.5\" × 35.5\" (the sofa depth matches the Contour arm sofa; Crate & Barrel doesn't list it for this set) · chair 27\" × 32.5\" × 32.5\" h", price:"$3,348 + $999 = $4,347",
+   links:[["Contour 2-Piece Sectional with Left-Arm Chaise","https://www.crateandbarrel.com/contour-2-piece-sectional-sofa-with-chaise-lounge/s259630"],["Contour Left-Arm Chaise piece","https://www.crateandbarrel.com/contour-left-arm-chaise-lounge-sectional-piece/s628993"],["Drew Small Swivel Chair","https://www.crateandbarrel.com/drew-small-swivel-chair/f1008471"]],
+   design:"The Contour's low, rounded shape and the Drew Small's barrel back share the same soft curves, and both are Crate & Barrel, so you can match the fabric exactly (Riccio bouclé in Oat on both works well). The chair is 32.5\" tall next to a 29.25\" sectional, so it reads as a companion, not a second sofa. Keep the coffee table light so the chaise doesn't make the group feel heavy.",
+   why:"Left-arm means the chaise is on your left as you sit facing the TV, so it runs along the bay end. The 72.5\" sofa part faces the TV, with 3 seats counting the chaise. The swivel sits in the bay beside the chaise foot, 15\" from the 38\" south glass, and can turn toward the TV or the sofa. Its spin path clears the chaise by about 3\". 5 seats in all, counting the chaise as 2 for lounging."},
   {kind:"sectional", group:"Lower priority: sectionals with a chaise", eyebrow:"Lower priority · has a chaise", short:"Aris", num:"Option 9", name:"Aris 2-piece chaise sectional", links:[["Aris 2-Piece Bench Sectional with Chaise","https://www.crateandbarrel.com/aris-2-piece-chaise-sectional/f1008668"]], design:"One collection. Bench seat with bolster arms, a calm, simple look. Lower priority because of the chaise.", store:"Crate & Barrel",
    Wd:109, D:60.5, d:37.5, cw:36, dims:"109\" × 60.5\", regular depth (43.5\" deep option)", price:"$2,898",
    why:"The chaise points toward the bay, with 31.5\" between it and the windows."},
@@ -218,6 +223,9 @@ function geom(o){
     g.rects.push({x:x0,y:y0,w:o.D,h:o.cw},{x:x0,y:y0,w:o.d,h:o.Wd});
     g.north=y0; g.south=y0+o.Wd; g.front=x0+o.d; g.sofaSpan=[y0,y0+o.Wd];
     g.ct={x:g.front+CT_GAP,y:C-24,w:20,h:48};
+    if(o.sw){ const r=Math.hypot(o.sw.w,o.sw.d)/2, cx=BAY.x1-o.bodyGap-o.sw.w/2, cy=NORTH_GAP+r;   /* one swivel in the bay beside the chaise foot */
+      g.sofa={x:x0,y:y0,w:o.D,h:o.cw}; g.offset=0;
+      g.spins.push({cx,cy,r}); seat(cx-o.sw.w/2,cy-o.sw.d/2,o.sw.w,o.sw.d,`${o.sw.w}×${o.sw.d}`,{rx:8}); g.north=Math.min(g.north,cy-r); g.south=Math.max(g.south,y0+o.Wd); }
   } else {
     // sofa on the north, chairs in the bay facing west; coffee table centered on the sofa
     const r=Math.hypot(o.cw,o.cd)/2, front=bx+o.d, cy=NORTH_GAP+r;
@@ -254,12 +262,12 @@ function checks(o,g){
   add("Gap to east windows",g.north,g.north>=10?"ok":"bad");
   add("Seat front to TV console",CONSOLE.x-g.front,lv(CONSOLE.x-g.front,80,60));
   add("TV console to corner pillar",g.tvY-PIL,lv(g.tvY-PIL,12,12));
-  if(o.kind==="sectional") add("Chaise end to south step / column",Math.min(BAY.x1,COL.cx-COL.r)-(g.back+o.D),lv(Math.min(BAY.x1,COL.cx-COL.r)-(g.back+o.D),18,6));
+  if(o.kind==="sectional"&&!o.sw) add("Chaise end to south step / column",Math.min(BAY.x1,COL.cx-COL.r)-(g.back+o.D),lv(Math.min(BAY.x1,COL.cx-COL.r)-(g.back+o.D),18,6));
   if(o.kind==="L"||o.kind==="contour"||o.kind==="lsec"){ add("Far piece to the bay's south glass",BAY.x1-g.farEnd,BAY.x1-g.farEnd>=10?"ok":"bad"); add("Sofa center to TV center (off by)",Math.abs(g.offset),Math.abs(g.offset)<=8?"ok":"tight"); }
   if(g.spins.length){
     const toSofa=Math.min(...g.spins.map(s=>rectDist(g.sofa,s.cx,s.cy)-s.r)), toTable=Math.min(...g.spins.map(s=>rectDist(g.ct,s.cx,s.cy)-s.r));
-    add("Chair spin to sofa",toSofa,lv(toSofa,2,0)); add("Chair spin to coffee table",toTable,lv(toTable,3,0));
-    const s2=g.spins[g.spins.length-1]; if(o.bodyGap!=null){ const bg=BAY.x1-(s2.cx+o.cw/2); add("Chair to the bay's south glass",bg,bg>=15-1e-6?"ok":"bad"); const sg=BAY.x1-(s2.cx+s2.r); add("Chair spin path to the bay's south glass",sg,sg>0?"ok":"bad"); }
+    add(o.sw?"Chair spin to chaise":"Chair spin to sofa",toSofa,lv(toSofa,2,0)); add("Chair spin to coffee table",toTable,lv(toTable,3,0));
+    const s2=g.spins[g.spins.length-1]; if(o.bodyGap!=null){ const bg=BAY.x1-(s2.cx+(o.sw?o.sw.w:o.cw)/2); add("Chair to the bay's south glass",bg,bg>=15-1e-6?"ok":"bad"); const sg=BAY.x1-(s2.cx+s2.r); add("Chair spin path to the bay's south glass",sg,sg>0?"ok":"bad"); }
     else add("Chair spin to the bay's south glass",BAY.x1-(s2.cx+s2.r),lv(BAY.x1-(s2.cx+s2.r),10,10));
     if(g.spins.length===2) add("Chair spin to chair spin",g.spins[1].cx-g.spins[0].cx-2*g.spins[0].r,lv(g.spins[1].cx-g.spins[0].cx-2*g.spins[0].r,2,0));
     add("Chair spin to windows",g.spins[0].cy-g.spins[0].r,lv(g.spins[0].cy-g.spins[0].r,10,10));
