@@ -295,7 +295,7 @@ function plan(o){
   const lab=(x,y,t,anchor="middle",rot=0,size=6.5,fill="muted")=>{const a={x,y,"text-anchor":anchor,"font-size":size,fill:css(fill),"font-family":"JetBrains Mono, monospace"};if(rot)a.transform=`rotate(${rot} ${x} ${y})`;svg.append(el("text",a,t));};
   lab(98,-8,'132" bay window · east');
   lab(BAY.x0-6,17,'34"',"middle",-90,5.5); lab(BAY.x1+6,19,'38"',"middle",90,5.5);
-  lab(184,BAY.eastStep-4,'40"',"middle",0,5.5);
+  lab(192,BAY.eastStep-4,'40"',"middle",0,5.5);
   lab(RW+10,118,'144" column to kitchen · south windows',"middle",90,5.5);
   lab(RW+10,270,"kitchen windows · south","middle",90); lab(-12,-8,"↑ E","middle",0,6.5,"ink");
   lab(-9,BAY.westStep+118,'236" north wall (step to hall opening)',"middle",-90,5.5);
@@ -369,6 +369,14 @@ function plan(o){
     const by=BAR.y+BAR.h-7; dim(BAR.x+BAR.w,g.back,by,`${+(g.back-BAR.x-BAR.w).toFixed(1)}"`,"bar");
     const hy=63; dim(BAY.x0-2,g.back,hy,`${+(g.back-(BAY.x0-2)).toFixed(1)}"`,"HVAC");
     L(g.back,Math.min(hy,by)-4,g.back,Math.max(hy,by)+4,{stroke:css("ink"),"stroke-width":.4,"stroke-dasharray":"1.5 1.5"}); }
+  if(o.kind!=="current"){   // distance from the east bay window to the nearest piece, and from the bay-side end to the bay's south wall
+    const st={stroke:css("ink"),"stroke-width":.6};
+    const top=g.rects.reduce((a,r)=>r.y<a.y?r:a);
+    const tx=Math.min(top.x+top.w-6,BAY.x1-6); if(top.y>0.5){ L(tx,0,tx,top.y,st); [0,top.y].forEach(y=>L(tx-2.5,y,tx+2.5,y,st)); lab(tx-2,Math.max(top.y/2+2,6),`${Math.floor(top.y*4+1e-6)/4}"`,"end",0,5.5,"ink"); }
+    const far=g.rects.filter(r=>r.y<BAY.eastStep).reduce((a,r)=>(r.x+r.w)>(a.x+a.w)?r:a,{x:-1,w:0});
+    const gap=BAY.x1-(far.x+far.w);
+    if(far.x>=0 && gap>0.5 && gap<60){ const yy=Math.min(far.y+far.h/2,BAY.eastStep-6); L(far.x+far.w,yy,BAY.x1,yy,st); [far.x+far.w,BAY.x1].forEach(x=>L(x,yy-2.5,x,yy+2.5,st)); lab(gap<14?BAY.x1+2.5:(far.x+far.w+BAY.x1)/2,gap<14?yy+2:yy-2,`${Math.floor(gap*4+1e-6)/4}"`,gap<14?"start":"middle",0,5,"ink"); }
+  }
   if(o.kind==="sectional") lab(g.back+o.D/2,g.sofaSpan[0]+o.cw+7,`${o.D}"`,"middle",0,5.5,"ink");
   L(140,SOUTH+14,164,SOUTH+14,{stroke:css("ink"),"stroke-width":1.3}); lab(176,SOUTH+16,"2 ft");
   lab(50,SOUTH+16,'204" wide');
