@@ -72,7 +72,8 @@ dt{color:var(--muted)} dd{margin:0;font-variant-numeric:tabular-nums}
       <li><b>Room width:</b> 216.5" matches the floor plan's printed 18'0" (216"). Earlier versions used 204" because the 13" return north of the bay was missing. Pieces along the north wall (bar, keyboard) and the island, table and fridge stay where they were. Pieces along the south windows (TV console, column, pantry, counters, sink) move 12.5" south with the wall.</li>
       <li><b>Sizes you gave:</b> acrylic nesting tables 16" × 13" in the corner of the L, daybed 14" from the bay's south wall, round side table 15" (kept in every layout, at the dining end of the sofa), bar 57" × 22" × 40" h, Yamaha keyboard 53" × 12" (bench drawn about 28" × 14"), dining table 63" × 35", kitchen island 88.5" × 41", coffee table 48" × 20", TV console 62" × 18", pantry 30" wide, sink 29" wide, stove 30" wide, fridge 36" wide, current cream sofa 85" × 36", white tufted daybed 70" × 32".</li>
       <li><b>TV console and centering:</b> the console stays on the south windows, at least 12" from the corner pillar (18" where the layout allows). In every new option the coffee table and TV console are centered on the sofa's seating. For the sectionals that means the open seat run below the chaise, so they slide a bit west. The playhouse and tree are left off because they're temporary.</li>
-      <li><b>Dining table:</b> it runs north–south, parallel to the island, and is centered on it. It has 6 chairs: 2 on each long side and 1 at each end. They're drawn tucked in, showing about 6" past the table edge. The dining gaps are measured to those tucked chairs. The table sits 30" from the island (24" from the tucked chairs). That's enough to pull a chair out, sit, and push it back in, though not to walk behind someone seated.</li>
+      <li><b>Dining table:</b> it runs north–south, parallel to the island, and is centered on it. It has 6 chairs: 2 on each long side and 1 at each end. They're drawn tucked in, showing about 6" past the table edge. The dining gaps are measured to those tucked chairs. The table sits 26" from the island (20" from the tucked chairs), moved 4" closer on Nov 29 so the side table keeps 24" to the dining chairs. That's enough to pull a chair out and sit, though not to walk behind someone seated.</li>
+      <li><b>Side table:</b> the 15" round side table sits flush against the dining end of the sofa, and every option aims for 24" from it to the tucked-in dining chairs.</li>
       <li><b>Estimated (marked ≈ on the plans):</b> the kitchen cabinet runs. The HVAC unit sits behind the 44.5" wall north of the bay, next to the bar (not a door). Its face is drawn 1.5" behind that wall, matching your 34" from the current sofa. With no door swing to clear, your current sofa sits 42" from the bar (measured). The new options sit 6" closer to the bar, which still leaves a 36" walkway behind the sofa.</li>
       <li><b>From product tags and store sites:</b> André 89" × 35", Rapallo swivel 29" × 29", Gather Wood Base 89" sofa 89" × 38", Drew Small swivel 27" × 32.5" (crateandbarrel.com). Aris 88" × 37.5" and the sectional sizes come from the store signs. The dashed circle around each chair is the space it sweeps when it swivels.</li>
       <li><b>Stove position:</b> it's drawn 37" from the fridge, as you measured. Where the fridge sits along the back wall is read from your video, so the stove's spot is approximate.</li>
@@ -94,7 +95,8 @@ const BAR = {x:0, y:86, w:22, h:57, label:"bar 57×22"};
 const KEYS = {x:0, y:175, w:12, h:53, label:"Yamaha 53×12"};
 const BENCH = {x:14, y:187, w:14, h:28};
 const CONSOLE = {x:RW-18, y:62, w:18, h:62, label:"TV console 62×18"};
-const ISL_GAP = 30;                          // table edge to island: room to pull a chair out and push it back
+const NEED = 15+24;                         // sofa end to tucked dining chairs: the 15" side table flush against the sofa + 24" clear
+const ISL_GAP = 26;                          // table edge to island (was 30; moved 4" closer on Nov 29 to keep 24" past the side table)
 const TABLE = {x:66+88.5/2-31.5, y:243-ISL_GAP-35, w:63, h:35, label:"dining 63×35"};   // centered on the island
 const ISLAND = {x:66, y:243, w:88.5, h:41, label:"island 88.5×41"};
 const PANTRY = {x:RW-32, y:191, w:32, h:30, label:""};   // 30" wide (measured), depth estimated
@@ -120,17 +122,17 @@ const options = [
    dims:"L 102.5\" × 102.5\" × 30\" h: left-arm apartment sofa 66.5\" × 36\" + corner + right-arm apartment sofa 66.5\" × 36\"", price:"$4,047 for the 3-piece set (pieces: $1,549 + corner + $1,399)",
    links:[["Barrett II 3-Piece L-Shaped Sectional","https://www.crateandbarrel.com/barrett-ii-3-piece-sectional/s625926"],["Left-arm apartment sofa piece","https://www.crateandbarrel.com/barrett-ii-left-arm-apartment-sofa-sectional-piece/s564994"],["Right-arm apartment sofa piece","https://www.crateandbarrel.com/barrett-ii-right-arm-apartment-sofa-sectional-piece/s563391"]],
    design:"One collection, so it's consistent. Low (30\") and tailored, with slim track arms and a tight profile. It's more crisp and modern than the rounded Contour and reads lighter, so it suits a smaller room. Only 36\" deep, so it isn't a lounge-style sectional.",
-   why:"Keeps every rule with room to spare: the full 36\" walkway to the bar, 16\" between its far arm and the bay's south side, and 34.5\" to the dining chairs, the most of any corner sectional. Like the Contour, the TV side is the corner seat plus a 2-seat arm sofa."},
+   why:"Keeps every rule with room to spare: the full 36\" walkway to the bar, 16\" between its far arm and the bay's south side, and 24\" from the side table to the dining chairs. Like the Contour, the TV side is the corner seat plus a 2-seat arm sofa."},
   {kind:"lsec", A:111.5, B:111.5, D:36, Wd:111.5, farLabel:"Laurent leg 111.5×36 (depth ≈)", tvLabel:"Laurent leg 111.5 overall", verdict:"Fits, but tight: 33\" walkway to the bar.",
    num:"Option 2", eyebrow:"Sectional L · you asked · tight walkway", name:"Laurent 3-piece L-shaped wedge (111.5\" × 111.5\")", store:"West Elm",
    dims:"L 111.5\" × 111.5\" × 32\" h, wedge (angled) corner. West Elm doesn't publish the depth in a form I can read, so it's drawn 36\" deep.", price:"$3,497 (listed by a West Elm reseller; West Elm's own page didn't show a price)",
    links:[["Laurent 3-Piece L-Shaped Wedge Sectional","https://www.westelm.com/products/laurent-3-piece-l-shaped-wedge-sectional-h12036/"],["Laurent sofa (76\" to 96\")","https://www.westelm.com/products/laurent-sofa-h12182/"]],
    design:"Soft, rounded bouclé in your store photo, a lovely piece. A wedge corner gives a roomier corner seat but makes the L bigger.",
-   why:"Fits only with a narrower walkway. The bay leg is 111.5\", and keeping 10\" from the bay's south glass leaves 33\" behind it to the bar, below the 36\" you want but above the 30\" minimum. It leaves about 30\" to the dining chairs. The depth is my estimate, so confirm it in the store: every extra inch of depth comes out of the walkway or the dining gap."},
+   why:"Fits only with a narrower walkway. The bay leg is 111.5\", and keeping 10\" from the bay's south glass leaves 33\" behind it to the bar, below the 36\" you want but above the 30\" minimum. The side table keeps 24\" to the dining chairs. The depth is my estimate, so confirm it in the store: every extra inch of depth comes out of the walkway or the dining gap."},
   {kind:"contour", arm:72.5, dp:35.5, cs:35, y0:26, corner:"", armLabel:"72.5×35.5", Wd:107.5, num:"Option 3", eyebrow:"Sectional L · your idea · 5 seats", name:"Contour 3-piece L (107.5\" × 107.5\")", store:"Crate & Barrel",
    dims:"L 107.5\" × 107.5\" × 29.25\" h: left-arm sofa 72.5\" × 35.5\" + corner 35\" × 35\" + right-arm sofa 72.5\" × 35.5\"", price:"$4,997 ($1,799 + $1,399 + $1,799)",
    links:[["Contour 3-Piece L-Shaped Sectional","https://www.crateandbarrel.com/contour-3-piece-l-shaped-sectional-sofa/s134578"],["Left-arm sofa piece","https://www.crateandbarrel.com/contour-left-arm-sofa-sectional-piece/s628919"],["Corner piece","https://www.crateandbarrel.com/contour-corner-chair-sectional-piece/s628920"],["Right-arm sofa piece (sold in the 3-piece set above; its own page didn't load)","https://www.crateandbarrel.com/contour-3-piece-l-shaped-sectional-sofa/s134578"]],
-   design:"One collection, so it's automatically consistent. The rounded, low (29\") shape is softer and more sculptural than your current pieces, and it suits a bouclé fabric. It's visually heavier than a sofa and loveseat, so keep the coffee table light, such as glass or slim legs.", why:"Two arm sofas joined by a corner, like your sofa and daybed today. With the re-measured bay it no longer has to crowd the bar: it keeps the full 36\" walkway, leaves 11\" between its far arm and the bay's south side, and centers on the TV with 31.5\" to the dining chairs."},
+   design:"One collection, so it's automatically consistent. The rounded, low (29\") shape is softer and more sculptural than your current pieces, and it suits a bouclé fabric. It's visually heavier than a sofa and loveseat, so keep the coffee table light, such as glass or slim legs.", why:"Two arm sofas joined by a corner, like your sofa and daybed today. With the re-measured bay it no longer has to crowd the bar: it keeps the full 36\" walkway, leaves 11\" between its far arm and the bay's south side, and sits within 3\" of centered on the TV, with 24\" from the side table to the dining chairs."},
   {kind:"bay", n:2, bodyGap:15, group:"Sofa plus two swivel chairs", short:"Axis Classic", Wd:88, d:38, cw:27, cd:32.5, chair:"Drew Small", num:"Option 6", eyebrow:"5 seats · L with 2 swivels", name:"Axis Classic 3-seat 88\" + 2 Drew Small swivels", store:"Crate & Barrel sofa and chairs",
    dims:"Sofa 88\" × 38\" × 37\" h · chairs 27\" × 32.5\" × 32.5\" h, side by side as the short leg of the L", price:"$2,199 + 2 × $999 = $4,197",
    links:[["Axis Classic 3-Seat 88\" Sofa","https://www.crateandbarrel.com/axis-classic-3-seat-sofa-88/s408235"],["Drew Small Swivel Chair","https://www.crateandbarrel.com/drew-small-swivel-chair/f1008471"]],
@@ -143,8 +145,8 @@ const options = [
    dims:"Sofa 86\" × 35\" × 30.75\" h (Laurent comes 76\" to 96\"; depth and height from a Laurent resale listing, because West Elm's own page won't load its specs for me) · chairs 27\" × 32.5\" × 32.5\" h, side by side as the short leg of the L", price:"Sofa from $1,499 (West Elm's price for the 86\" in fabric; leather $1,999 to $2,699) + 2 × $999 = from $3,497",
    links:[["Laurent Sofa (76\" to 96\")","https://www.westelm.com/products/laurent-sofa-h12182/"],["Drew Small Swivel Chair","https://www.crateandbarrel.com/drew-small-swivel-chair/f1008471"],["Laurent Swivel Chair (39\" × 33\", too big for this bay)","https://www.westelm.com/products/laurent-swivel-chair-h13881/"]],
    design:"The Laurent is all soft curves: rounded arms, a pillowy back and a low (30.75\") profile. The Drew Small repeats those curves with its round barrel back, and at 32.5\" tall it sits nearly level with the sofa, so the L reads as one low, sculptural group. Do both in the same ivory bouclé or a close neutral, and let a wood or stone coffee table be the contrast. The matching West Elm Laurent Swivel Chair doesn't fit here. It's 39\" × 33\", so it needs about a 51\" circle to spin. Two of them push the sofa to 22.5\" from the dining chairs, and even one beside the Contour chaise (Option 11) would sit only about 5\" from the bay's south glass.",
-   why:"Same conversation L as the other swivel picks: the sofa faces the TV, the two chairs sit side by side in the bay with their fronts lined up on the coffee table. Each has a full 360° spin path with a 2\" gap between paths and to the sofa (3.5\" for the Laurent), and 16\" to the bay's south side, and 10\" from the glass. It keeps the full 36\" walkway to the bar and 30\" to the dining chairs."},
-  {kind:"sectional", group:"Your pick: Contour chaise sectional plus one swivel", sw:{w:27,d:32.5,name:"Drew Small"}, bodyGap:15, eyebrow:"5 seats · chaise + 1 swivel", verdict:"Fits: 31.5\" to the dining chairs.", short:"Contour", num:"Option 11", name:"Contour 2-piece right-arm chaise sectional (115\") + 1 Drew Small swivel", store:"Crate & Barrel",
+   why:"Same conversation L as the other swivel picks: the sofa faces the TV, the two chairs sit side by side in the bay with their fronts lined up on the coffee table. Each has a full 360° spin path with a 2\" gap between paths and to the sofa (3.5\" for the Laurent), and 16\" to the bay's south side, and 10\" from the glass. It keeps the full 36\" walkway to the bar."},
+  {kind:"sectional", group:"Your pick: Contour chaise sectional plus one swivel", sw:{w:27,d:32.5,name:"Drew Small"}, bodyGap:15, eyebrow:"5 seats · chaise + 1 swivel", verdict:"Fits: 39\" to the dining chairs.", short:"Contour", num:"Option 11", name:"Contour 2-piece right-arm chaise sectional (115\") + 1 Drew Small swivel", store:"Crate & Barrel",
    Wd:115, D:66, d:35.5, cw:42.5, dims:"Sectional 115\" × 66\" × 29.25\" h, seat 23.5\" deep and 17.75\" high (Crate & Barrel diagram): right-arm chaise 42.5\" × 66\" + left-arm sofa about 72.5\" × 35.5\" (the back-to-front depth of the sofa part isn't printed; 35.5\" matches the other Contour sofa pieces) · chair 27\" × 32.5\" × 32.5\" h", price:"$3,348 + $999 = $4,347",
    links:[["Contour 2-Piece Sectional with Right-Arm Chaise (the one drawn)","https://www.crateandbarrel.com/contour-2-piece-sectional-sofa-with-chaise-lounge/s259593"],["Left-arm chaise version (chaise lands at the dining end here)","https://www.crateandbarrel.com/contour-2-piece-sectional-sofa-with-chaise-lounge/s259630"],["How Crate & Barrel names left and right arm","https://www.crateandbarrel.com/ideas-and-advice/how-to-choose-a-sectional-sofa"],["Drew Small Swivel Chair","https://www.crateandbarrel.com/drew-small-swivel-chair/f1008471"]],
    design:"The Contour's low, rounded shape and the Drew Small's barrel back share the same soft curves, and both are Crate & Barrel, so you can match the fabric exactly (Riccio bouclé in Oat on both works well). The chair is 32.5\" tall next to a 29.25\" sectional, so it reads as a companion, not a second sofa. Keep the coffee table light so the chaise doesn't make the group feel heavy.",
@@ -169,17 +171,17 @@ const options = [
    dims:"Sofa 84\" × 34.5\" × 28.5\" h · chairs 27\" × 32.5\" × 32.5\" h, side by side as the short leg of the L", price:"$1,699 + 2 × $999 = $3,697",
    links:[["Wells 84\" Sofa","https://www.crateandbarrel.com/wells-84-sofa/s236413"],["Drew Small Swivel Chair","https://www.crateandbarrel.com/drew-small-swivel-chair/f1008471"]],
    design:"A low, tailored track-arm sofa with slim arms and a tight back, paired with the rounded Drew Smalls so curves soften the straight lines, the same idea as Option 6 in a lighter, lower frame. The chairs stand 4\" taller than the sofa back, so put them in the sofa's fabric or one shade lighter so they don't read heavier than the sofa. Both are clean-lined modern pieces, so they belong together.",
-   why:"The slimmest sofa here (34.5\" deep), so the chairs get the most room: each spins a full 360° with 8\" to the sofa and 2\" between the spin paths, 15\" from the bay's 38\" south glass. Keeps the 36\" walkway and 30\" to the dining chairs."},
+   why:"The slimmest sofa here (34.5\" deep), so the chairs get the most room: each spins a full 360° with 8\" to the sofa and 2\" between the spin paths, 15\" from the bay's 38\" south glass. Keeps the 36\" walkway and 24\" from the side table to the dining chairs."},
   {kind:"bay", n:2, bodyGap:15, short:"Cosgrove", Wd:85.5, d:37, cw:27, cd:32.5, chair:"Drew Small", num:"Option 13", eyebrow:"5 seats · L with 2 swivels · lowest price", name:"Cosgrove 86\" sofa + 2 Drew Small swivels", store:"Crate & Barrel",
    dims:"Sofa 85.5\" × 37\" × 33\" h · chairs 27\" × 32.5\" × 32.5\" h, side by side as the short leg of the L", price:"$1,319 on sale (regular $2,199) + 2 × $999 = $3,317",
    links:[["Cosgrove 86\" Sofa","https://www.crateandbarrel.com/cosgrove-86-sofa/s172449"],["Drew Small Swivel Chair","https://www.crateandbarrel.com/drew-small-swivel-chair/f1008471"]],
    design:"The best height match of any sofa and swivel pair: the 33\" sofa back and the 32.5\" chairs sit level, so the L reads as one even group. Cosgrove's relaxed track arms and soft cushions suit the Drew's barrel back. Do all three in the same warm neutral and let the coffee table bring the contrast.",
-   why:"Same conversation L: the sofa faces the TV and the chairs sit side by side in the bay, fronts lined up on the coffee table. Each spins a full 360° with 5.5\" to the sofa and 2\" between paths, 15\" from the south glass. Keeps the 36\" walkway and 30\" to the dining chairs."},
-  {kind:"sectional", sw:{w:27,d:32.5,name:"Drew Small"}, bodyGap:15, verdict:"Fits: 31\" to the dining chairs.", eyebrow:"5 seats · chaise + 1 swivel", short:"Wells", num:"Option 14", name:"Wells 2-piece right-arm chaise sectional (110\") + 1 Drew Small swivel", store:"Crate & Barrel",
+   why:"Same conversation L: the sofa faces the TV and the chairs sit side by side in the bay, fronts lined up on the coffee table. Each spins a full 360° with 5.5\" to the sofa and 2\" between paths, 15\" from the south glass. Keeps the 36\" walkway."},
+  {kind:"sectional", sw:{w:27,d:32.5,name:"Drew Small"}, bodyGap:15, verdict:"Fits: 39\" to the dining chairs.", eyebrow:"5 seats · chaise + 1 swivel", short:"Wells", num:"Option 14", name:"Wells 2-piece right-arm chaise sectional (110\") + 1 Drew Small swivel", store:"Crate & Barrel",
    Wd:110, D:61, d:34.5, cw:36, dims:"Sectional 110\" × 61\" × 28.5\" h: right-arm chaise + left-arm sofa (the chaise piece's width isn't listed; drawn 36\"; sofa depth 34.5\" from the Wells sofa) · chair 27\" × 32.5\" × 32.5\" h", price:"$3,098 + $999 = $4,097",
    links:[["Wells 2-Piece Chaise Sectional (choose the right-arm chaise)","https://www.crateandbarrel.com/wells-2-piece-chaise-sectional-sofa/s255256"],["Drew Small Swivel Chair","https://www.crateandbarrel.com/drew-small-swivel-chair/f1008471"]],
    design:"A slimmer, more tailored take on Option 11. The Wells is low (28.5\") with crisp track arms, and the single Drew Small adds one soft, round shape beside the chaise foot. Match the chair to the sectional's fabric so the two read as a set, not as an accent chair dropped in.",
-   why:"Like the Contour, order the right-arm chaise so it sits at the bay end (Crate & Barrel names the side as you face the piece). The swivel sits beside the chaise foot, 15\" from the south glass, and its spin clears the chaise by 7.5\", much roomier than Option 11's 2.5\". 31\" to the dining chairs and the full 36\" walkway."},
+   why:"Like the Contour, order the right-arm chaise so it sits at the bay end (Crate & Barrel names the side as you face the piece). The swivel sits beside the chaise foot, 15\" from the south glass, and its spin clears the chaise by 7.5\", much roomier than Option 11's 2.5\". 24\" from the side table to the dining chairs and the full 36\" walkway."},
 ];
 
 function el(tag, attrs, text){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
@@ -203,7 +205,7 @@ function geom(o){
     g.extras=[{t:"rect",x:bx,y:SY-13,w:16,h:13,label:"16×13"}];   // nesting tables (measured) in the corner: behind the daybed end, against the sofa   //{t:"rect",x:DBX-19,y:SY-15,w:18,h:14,label:"≈18×14"}];   // acrylic nesting tables behind the corner of the L
   } else if(o.kind==="contour"){
     // 3-piece L: corner in the bay's northwest, one arm sofa facing the TV, the other along the far windows
-    const A=o.arm, Dp=o.dp, K=o.cs, x0=Math.min(NEW_BACK,BAY.x1-10-(A+K)), y0=Math.max(NORTH_GAP, Math.min(CEN_MIN-(K+A/2), DINE_N-30-(K+A)));    // corner K×K + arm A: far arm ends right at the bay's south wall
+    const A=o.arm, Dp=o.dp, K=o.cs, x0=Math.min(NEW_BACK,BAY.x1-10-(A+K)), y0=Math.max(NORTH_GAP, Math.min(CEN_MIN-(K+A/2), DINE_N-NEED-(K+A)));    // corner K×K + arm A: far arm ends right at the bay's south wall
     g.back=x0; g.y0=y0;
     seat(x0,y0,K,K,"corner 35×35".replace("35×35",`${K}×${K}`).split(" ")[1]);
     seat(x0+K,y0,A,Dp,`arm sofa ${o.armLabel}`);
@@ -215,7 +217,7 @@ function geom(o){
     // corner L sectional: far leg B along the bay windows, TV leg A facing the TV, both D deep, corner in the bay's northwest
     const A=o.A, B=o.B, D=o.D, x0=Math.min(NEW_BACK, BAY.x1-10-B);       // keep 10" to the bay's south glass; slide toward the bar only if it must
     g.back=x0;
-    const y0=Math.max(NORTH_GAP, Math.min(CEN_MIN-(D+A)/2, DINE_N-30-A));  // center the TV on the open seat run, keep 30" to dining if possible
+    const y0=Math.max(NORTH_GAP, Math.min(CEN_MIN-(D+A)/2, DINE_N-NEED-A));  // center the TV on the open seat run, keep 30" to dining if possible
     seat(x0,y0,B,D,o.farLabel||`${B}" leg`);
     g.sofa=seat(x0,y0+D,D,A-D,o.tvLabel||`${A}" leg`);
     (o.seams||[]).forEach(([x1,y1,x2,y2])=>g.shapes.push({t:"seam",x1:x0+x1,y1:y0+y1,x2:x0+x2,y2:y0+y2}));
@@ -224,7 +226,7 @@ function geom(o){
     g.tvY=Math.max(TV_MIN,C-CONSOLE.h/2); g.offset=(g.tvY+CONSOLE.h/2)-C; g.farEnd=x0+B; g.y0=y0;
   } else if(o.kind==="L"){
     // long sofa on the north facing the TV; far piece(s) in the bay facing west, corner meeting the sofa's east end
-    const front=bx+o.d, sy=Math.min(CEN_MIN-o.Wd/2, DINE_N-30-o.Wd), C=sy+o.Wd/2;
+    const front=bx+o.d, sy=Math.min(CEN_MIN-o.Wd/2, DINE_N-NEED-o.Wd), C=sy+o.Wd/2;
     g.sofa=seat(bx,sy,o.d,o.Wd,`${o.short} ${o.Wd}×${o.d}`);
     const fx=front-4, fy=sy-o.ld;
     if(o.pair){ const gap=4; [0,1].forEach(k=>seat(fx+k*(o.lw+gap),fy,o.lw,o.ld,`${o.lw}×${o.ld}`,{rx:7})); g.farEnd=fx+2*o.lw+gap; }
@@ -232,14 +234,14 @@ function geom(o){
     g.front=front; g.ct={x:front+CT_GAP,y:C-24,w:20,h:48};
     g.tvY=Math.max(TV_MIN,C-CONSOLE.h/2); g.offset=(g.tvY+CONSOLE.h/2)-C;
   } else if(o.kind==="sectional"){
-    const x0=bx; const c0=NORTH_GAP+(o.cw+o.Wd)/2; const y0=NORTH_GAP+Math.max(0,CEN_MIN-c0);   // slide west until the TV can center on the open seat run
-    const C=y0+(o.cw+o.Wd)/2; g.tvY=C-CONSOLE.h/2;
+    const x0=bx; const c0=NORTH_GAP+(o.cw+o.Wd)/2; const y0=Math.max(NORTH_GAP, Math.min(NORTH_GAP+Math.max(0,CEN_MIN-c0), DINE_N-NEED-o.Wd));   // center the TV on the open seat run unless that crowds the dining chairs
+    const C=y0+(o.cw+o.Wd)/2; g.tvY=Math.max(TV_MIN,C-CONSOLE.h/2); g.offset=(g.tvY+CONSOLE.h/2)-C;
     g.shapes.push({t:"poly",pts:[[x0,y0],[x0+o.D,y0],[x0+o.D,y0+o.cw],[x0+o.d,y0+o.cw],[x0+o.d,y0+o.Wd],[x0,y0+o.Wd]],label:`${o.short} ${o.Wd}×${o.D}`,lx:x0+o.d/2,ly:y0+o.cw+(o.Wd-o.cw)/2});
     g.rects.push({x:x0,y:y0,w:o.D,h:o.cw},{x:x0,y:y0,w:o.d,h:o.Wd});
     g.north=y0; g.south=y0+o.Wd; g.front=x0+o.d; g.sofaSpan=[y0,y0+o.Wd];
     g.ct={x:g.front+CT_GAP,y:C-24,w:20,h:48};
     if(o.sw){ const r=Math.hypot(o.sw.w,o.sw.d)/2, cx=BAY.x1-o.bodyGap-o.sw.w/2, cy=NORTH_GAP+r;   /* one swivel in the bay beside the chaise foot */
-      g.sofa={x:x0,y:y0,w:o.D,h:o.cw}; g.offset=0;
+      g.sofa={x:x0,y:y0,w:o.D,h:o.cw};
       g.spins.push({cx,cy,r}); seat(cx-o.sw.w/2,cy-o.sw.d/2,o.sw.w,o.sw.d,`${o.sw.w}×${o.sw.d}`,{rx:8}); g.north=Math.min(g.north,cy-r); g.south=Math.max(g.south,y0+o.Wd); }
   } else {
     // sofa on the north, chairs in the bay facing west; coffee table centered on the sofa
@@ -251,7 +253,7 @@ function geom(o){
     let minTop=NORTH_GAP;
     centers.forEach(([cx,cy])=>{ minTop=Math.max(minTop, cy+need(Math.max(0,cx-front),r+2));          // sofa clears the spin
       const ctx0=front+CT_GAP, ctx1=ctx0+20, dx=Math.max(0,ctx0-cx,cx-ctx1); minTop=Math.max(minTop, cy+need(dx,r+3)+24-o.Wd/2); });   // coffee table clears it too
-    const pref=Math.min(CEN_MIN-o.Wd/2, DINE_N-30-o.Wd);      // center on the TV if that still leaves 30" to dining
+    const pref=Math.min(CEN_MIN-o.Wd/2, DINE_N-NEED-o.Wd);      // center on the TV if that still leaves 30" to dining
     const sy=Math.max(minTop,pref); const C=sy+o.Wd/2;
     g.tvY=Math.max(TV_MIN,C-CONSOLE.h/2); g.offset=(g.tvY+CONSOLE.h/2)-C;
     g.front=front; g.ct={x:front+CT_GAP,y:C-24,w:20,h:48};
@@ -260,12 +262,13 @@ function geom(o){
   }
   // the 15" round side table you're keeping: at the sofa's south (dining-side) end, 1" off the arm, toward the back
   const sofaEnd=o.kind==="current"?g.sofa.y+g.sofa.h:g.south;
-  g.side={cx:g.back+10,cy:sofaEnd+1+7.5,r:7.5};
+  g.side={cx:g.back+10,cy:sofaEnd+7.5,r:7.5};   // flush against the sofa end
   return g;
 }
 
 function autoVerdict(o){ const g=geom(o), c=checks(o,g), d=+(Math.floor((DINE_N-g.south)*2+1e-6)/2).toFixed(1);
-  if(c.some(x=>x.level==="bad")) return "Doesn't fit.";
+  const bad=c.filter(x=>x.level==="bad"); if(bad.length && bad.every(x=>x.t.startsWith("Side table"))) return `Fits, but the side table is only ${bad[0].t.split(": ")[1]} from the dining chairs (you want 24").`;
+  if(bad.length) return "Doesn't fit.";
   if(o.kind==="sectional") return `Lower priority (has a chaise): ${d}" to the dining chairs.`;
   return d>=30?`Fits: ${d}" to the dining chairs.`:`Fits, but tight: ${d}" to the dining chairs.`; }
 function checks(o,g){
@@ -277,6 +280,7 @@ function checks(o,g){
   add("Gap to east windows",g.north,g.north>=10?"ok":"bad");
   add("Seat front to TV console",CONSOLE.x-g.front,lv(CONSOLE.x-g.front,80,60));
   add("TV console to corner pillar",g.tvY-PIL,lv(g.tvY-PIL,12,12));
+  if(o.kind==="sectional") add("Sofa center to TV center (off by)",Math.abs(g.offset),Math.abs(g.offset)<=8?"ok":"tight");
   if(o.kind==="sectional"&&!o.sw) add("Chaise end to south step / column",Math.min(BAY.x1,COL.cx-COL.r)-(g.back+o.D),lv(Math.min(BAY.x1,COL.cx-COL.r)-(g.back+o.D),18,6));
   if(o.kind==="L"||o.kind==="contour"||o.kind==="lsec"){ add("Far piece to the bay's south glass",BAY.x1-g.farEnd,BAY.x1-g.farEnd>=10?"ok":"bad"); add("Sofa center to TV center (off by)",Math.abs(g.offset),Math.abs(g.offset)<=8?"ok":"tight"); }
   if(g.spins.length){
@@ -286,9 +290,9 @@ function checks(o,g){
     else add("Chair spin to the bay's south glass",BAY.x1-(s2.cx+s2.r),lv(BAY.x1-(s2.cx+s2.r),10,10));
     if(g.spins.length===2) add("Chair spin to chair spin",g.spins[1].cx-g.spins[0].cx-2*g.spins[0].r,lv(g.spins[1].cx-g.spins[0].cx-2*g.spins[0].r,2,0));
     add("Chair spin to windows",g.spins[0].cy-g.spins[0].r,lv(g.spins[0].cy-g.spins[0].r,10,10));
-    add("Sofa center to TV center (off by)",Math.abs(g.offset),Math.abs(g.offset)<=8?"ok":"tight");
+    if(o.kind!=="sectional") add("Sofa center to TV center (off by)",Math.abs(g.offset),Math.abs(g.offset)<=8?"ok":"tight");
   }
-  const toSide=DINE_N-(g.side.cy+g.side.r); add("Side table (15\" round) to dining chairs",toSide,lv(toSide,24,12));
+  const toSide=DINE_N-(g.side.cy+g.side.r); add("Side table (15\" round) to dining chairs",toSide,lv(toSide,24,24));
   const toDining=DINE_N-g.south;
   add("Seating to dining chairs",toDining,lv(toDining,30,24));
   return out;
