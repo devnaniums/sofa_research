@@ -33,6 +33,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,40px);mar
 @media (max-width:600px){.card{padding:10px 8px}.card .head,.card .info{padding:0 6px}}
 .card.current{border-style:dashed}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.num{display:inline-block;font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.02em;background:var(--ink);color:var(--paper);border-radius:6px;padding:2px 8px;margin-right:6px;vertical-align:3px}
 .card h2{font-family:var(--display);font-weight:500;font-size:22px;margin:0;line-height:1.2}
 .store{color:var(--muted);font-size:14px}
 svg{width:100%;height:auto;display:block}
@@ -107,55 +108,55 @@ const CEN_MIN = TV_MIN + CONSOLE.h/2;      // lowest console center that keeps 1
 const CHAIR = 29, SPIN = Math.hypot(29,29)/2;
 
 const options = [
-  {kind:"current", verdict:"Reference: your room today. Every option below replaces both pieces.", eyebrow:"Today · for reference only, not an option", name:"Your current sofa and daybed", store:"Cream leather sofa + white tufted leather daybed",
+  {kind:"current", verdict:"Reference: your room today. Every option below replaces both pieces.", num:"Reference A", eyebrow:"Today · for reference only, not an option", name:"Your current sofa and daybed", store:"Cream leather sofa + white tufted leather daybed",
    dims:"Cream 85\" × 36\" (measured) · daybed 70\" × 32\" (measured)", price:"—",
    why:"The sofa and daybed form an L, with their corners meeting and the nesting tables tucked behind. The daybed sits 19\" off the bay windows."},
-  {kind:"empty", verdict:"Empty room.", eyebrow:"Room only · no furniture", name:"The living room, empty, with dimensions", store:"Walls, windows, column, HVAC and the built-in kitchen",
+  {kind:"empty", verdict:"Empty room.", num:"Reference B", eyebrow:"Room only · no furniture", name:"The living room, empty, with dimensions", store:"Walls, windows, column, HVAC and the built-in kitchen",
    dims:"Room 204\" wide (32\" + 132\" + 40\") · 358\" from the bay window to the kitchen back wall", price:"—",
    why:"Everything movable is left out: no seating, tables, bar, keyboard or TV console. The island, pantry, counters, fridge, sink and stove stay because they're built in."},
   {kind:"lsec", group:"Sectional L: one corner sectional, 3 seats facing the TV and 2 along the bay", A:102.5, B:102.5, D:36, Wd:102.5, farLabel:"corner 36×36 + arm sofa 66.5×36", tvLabel:"arm sofa 66.5×36", seams:[[36,0,36,36]],
-   eyebrow:"Sectional L · best fit · 5 seats", name:"Barrett II 3-piece L (102.5\" × 102.5\")", store:"Crate & Barrel",
+   num:"Option 1", eyebrow:"Sectional L · best fit · 5 seats", name:"Barrett II 3-piece L (102.5\" × 102.5\")", store:"Crate & Barrel",
    dims:"L 102.5\" × 102.5\" × 30\" h: left-arm apartment sofa 66.5\" × 36\" + corner + right-arm apartment sofa 66.5\" × 36\"", price:"$4,047 for the 3-piece set (pieces: $1,549 + corner + $1,399)",
    links:[["Barrett II 3-Piece L-Shaped Sectional","https://www.crateandbarrel.com/barrett-ii-3-piece-sectional/s625926"],["Left-arm apartment sofa piece","https://www.crateandbarrel.com/barrett-ii-left-arm-apartment-sofa-sectional-piece/s564994"],["Right-arm apartment sofa piece","https://www.crateandbarrel.com/barrett-ii-right-arm-apartment-sofa-sectional-piece/s563391"]],
    design:"One collection, so it's consistent. Low (30\") and tailored, with slim track arms and a tight profile. It's more crisp and modern than the rounded Contour and reads lighter, so it suits a smaller room. Only 36\" deep, so it isn't a lounge-style sectional.",
    why:"The only verified corner sectional that keeps every rule: it's 5\" shorter than the Contour on each leg, so it sits at the full 36\" from the bar and still clears the bay's south wall. Like the Contour, the TV side is the corner seat plus a 2-seat arm sofa."},
   {kind:"lsec", A:111.5, B:111.5, D:36, Wd:111.5, farLabel:"Laurent leg 111.5×36 (depth ≈)", tvLabel:"Laurent leg 111.5 overall", verdict:"Doesn't fit.",
-   eyebrow:"Sectional L · you asked · doesn't fit", name:"Laurent 3-piece L-shaped wedge (111.5\" × 111.5\")", store:"West Elm",
+   num:"Option 2", eyebrow:"Sectional L · you asked · doesn't fit", name:"Laurent 3-piece L-shaped wedge (111.5\" × 111.5\")", store:"West Elm",
    dims:"L 111.5\" × 111.5\" × 32\" h, wedge (angled) corner. West Elm doesn't publish the depth in a form I can read, so it's drawn 36\" deep.", price:"$3,497 (listed by a West Elm reseller; West Elm's own page didn't show a price)",
    links:[["Laurent 3-Piece L-Shaped Wedge Sectional","https://www.westelm.com/products/laurent-3-piece-l-shaped-wedge-sectional-h12036/"],["Laurent sofa (76\" to 96\")","https://www.westelm.com/products/laurent-sofa-h12182/"]],
    design:"Soft, rounded bouclé in your store photo, a lovely piece. A wedge corner gives a roomier corner seat but makes the L bigger.",
    why:"Each leg is 111.5\", and the bay leg has only 104\" between a 36\" walkway and the bay's south wall. To fit, the walkway behind it drops to 28.5\", below the 30\" minimum. Laurent doesn't come in a smaller L."},
-  {kind:"contour", arm:72.5, dp:35.5, cs:35, y0:26, corner:"", armLabel:"72.5×35.5", Wd:107.5, eyebrow:"Sectional L · your idea · 5 seats", name:"Contour 3-piece L (107.5\" × 107.5\")", store:"Crate & Barrel",
+  {kind:"contour", arm:72.5, dp:35.5, cs:35, y0:26, corner:"", armLabel:"72.5×35.5", Wd:107.5, num:"Option 3", eyebrow:"Sectional L · your idea · 5 seats", name:"Contour 3-piece L (107.5\" × 107.5\")", store:"Crate & Barrel",
    dims:"L 107.5\" × 107.5\" × 29.25\" h: left-arm sofa 72.5\" × 35.5\" + corner 35\" × 35\" + right-arm sofa 72.5\" × 35.5\"", price:"$4,997 ($1,799 + $1,399 + $1,799)",
    links:[["Contour 3-Piece L-Shaped Sectional","https://www.crateandbarrel.com/contour-3-piece-l-shaped-sectional-sofa/s134578"],["Left-arm sofa piece","https://www.crateandbarrel.com/contour-left-arm-sofa-sectional-piece/s628919"],["Corner piece","https://www.crateandbarrel.com/contour-corner-chair-sectional-piece/s628920"],["Right-arm sofa piece (sold in the 3-piece set above; its own page didn't load)","https://www.crateandbarrel.com/contour-3-piece-l-shaped-sectional-sofa/s134578"]],
    design:"One collection, so it's automatically consistent. The rounded, low (29\") shape is softer and more sculptural than your current pieces, and it suits a bouclé fabric. It's visually heavier than a sofa and loveseat, so keep the coffee table light, such as glass or slim legs.", why:"Two arm sofas joined by a corner, like your sofa and daybed today. It just fits: the far arm reaches the bay's south wall, which pushes the L 1.5\" toward the bar, so the walkway behind it is 34.5\" instead of 36\". In exchange, it leaves 38.5\" to the dining chairs."},
-  {kind:"L", group:"Sofa plus a loveseat or two chairs", short:"Axis Classic", Wd:88, d:38, lw:66, ld:38, farShort:"Axis Classic", eyebrow:"Pick 1 · 5 seats · matched set", name:"Axis Classic 3-seat 88\" + Axis Classic 66\" loveseat", store:"Crate & Barrel",
+  {kind:"L", group:"Sofa plus a loveseat or two chairs", short:"Axis Classic", Wd:88, d:38, lw:66, ld:38, farShort:"Axis Classic", num:"Option 4", eyebrow:"5 seats · matched set", name:"Axis Classic 3-seat 88\" + Axis Classic 66\" loveseat", store:"Crate & Barrel",
    dims:"Sofa 88\" × 38\" × 37\" h, 3 seat cushions · loveseat 66\" × 38\" × 37\" h, 2 seat cushions", price:"$2,199 + $1,799 = $3,998",
    links:[["Axis Classic 3-Seat 88\" Sofa","https://www.crateandbarrel.com/axis-classic-3-seat-sofa-88/s408235"],["Axis Classic 66\" Loveseat","https://www.crateandbarrel.com/axis-classic-66-loveseat/s408149"]],
    design:"Same collection, so arms, legs, cushions and fabric match exactly. Both are 38\" deep and 37\" tall, so the L reads as one piece. Clean track arms on slim wood legs keep a lot of floor visible, which makes the room feel lighter. 3 cushions on the sofa and 2 on the loveseat give a clear 3 + 2.",
    why:"The loveseat takes the daybed's spot, 4\" shorter than it but 6\" deeper."},
-  {kind:"L", short:"Gather", Wd:89, d:38, lw:67, ld:38, farShort:"Gather", eyebrow:"Pick 2 · 5 seats · matched set", name:"Gather 89\" sofa + Gather 67\" loveseat", store:"Crate & Barrel",
+  {kind:"L", short:"Gather", Wd:89, d:38, lw:67, ld:38, farShort:"Gather", num:"Option 5", eyebrow:"5 seats · matched set", name:"Gather 89\" sofa + Gather 67\" loveseat", store:"Crate & Barrel",
    dims:"Sofa 89\" × 38\" · loveseat 67\" × 38\" × 36.5\" h", price:"$1,699 on sale ($1,999) + $1,749 = $3,448",
    links:[["Gather 89\" Sofa","https://www.crateandbarrel.com/gather-89-sofa/s235895"],["Gather Loveseat","https://www.crateandbarrel.com/gather-loveseat/s285982"]],
    design:"Same collection again, with softer, more relaxed cushions than the Axis. Same 38\" depth and arm style on both pieces, so it looks like a deliberate set. A good choice if you want it to feel cozier.",
    why:"The lowest-cost matched set while the sofa is on sale."},
-  {kind:"bay", n:2, short:"Axis Classic", Wd:88, d:38, cw:27, cd:32.5, chair:"Drew Small", eyebrow:"Pick 3 · 5 seats · L with 2 swivels", name:"Axis Classic 3-seat 88\" + 2 Drew Small swivels", store:"Crate & Barrel sofa and chairs",
+  {kind:"bay", n:2, short:"Axis Classic", Wd:88, d:38, cw:27, cd:32.5, chair:"Drew Small", num:"Option 6", eyebrow:"5 seats · L with 2 swivels", name:"Axis Classic 3-seat 88\" + 2 Drew Small swivels", store:"Crate & Barrel sofa and chairs",
    dims:"Sofa 88\" × 38\" × 37\" h · chairs 27\" × 32.5\" × 32.5\" h, side by side as the short leg of the L", price:"$2,199 + 2 × $999 = $4,197",
    links:[["Axis Classic 3-Seat 88\" Sofa","https://www.crateandbarrel.com/axis-classic-3-seat-sofa-88/s408235"],["Drew Small Swivel Chair","https://www.crateandbarrel.com/drew-small-swivel-chair/f1008471"]],
    design:"A boxy track-arm sofa with a pair of rounded chairs is a classic designer move: the curves soften the straight lines. Keep the chairs in the same fabric family as the sofa (or one shade deeper) so they read as a set. At 32.5\" tall they sit a little lower than the 37\" sofa, which is right for accent chairs.",
    why:"A true L: the sofa is the long leg facing the TV, and the two chairs sit side by side as the short leg, fronts lined up, facing the coffee table, the same way your daybed sits today. Each chair can spin a full 360°, with an even 2\" gap between the spin paths, to the bay wall and to the sofa, and 10\" from the glass. The cost: the sofa sits a little closer to the dining table than with a loveseat."},
-  {kind:"bay", n:2, short:"André", Wd:89, d:35, cw:29, cd:29, chair:"Rapallo", eyebrow:"Pick 4 · 5 seats · L with 2 swivels", name:"André 89\" + 2 Rapallo swivels", store:"Room & Board sofa · Crate & Barrel chairs",
+  {kind:"bay", n:2, short:"André", Wd:89, d:35, cw:29, cd:29, chair:"Rapallo", num:"Option 7", eyebrow:"5 seats · L with 2 swivels", name:"André 89\" + 2 Rapallo swivels", store:"Room & Board sofa · Crate & Barrel chairs",
    dims:"Sofa 89\" × 35\" · chairs 29\" × 29\", side by side in the bay", price:"$2,299 (store tag; site shows $2,499) + 2 × $1,599",
    links:[["André sofas (Room &amp; Board)","https://www.roomandboard.com/catalog/living/sofas-and-loveseats/andre-sofas/10008310"],["Rapallo Wood Swivel Accent Chair","https://www.crateandbarrel.com/rapallo-wood-swivel-accent-chair/f1034781"]], design:"Works in style: the André's wood legs and buttoned back pair well with the Rapallo's oak arms. Both are midcentury in feel and similar in height (31\" and 32\").", why:"Same L: sofa facing the TV, the two Rapallos side by side as the short leg, fronts lined up on the coffee table. Each chair can spin a full 360°, with an even 2\" gap between the spin paths, to the bay wall and to the sofa, and 10\" from the glass."},
-  {kind:"bay", n:2, short:"Laurent", Wd:86, d:35, cw:27, cd:32.5, chair:"Drew Small", eyebrow:"You asked · 5 seats · L with 2 swivels", name:"Laurent 86\" sofa + 2 Drew Small swivels", store:"West Elm sofa · Crate & Barrel chairs",
+  {kind:"bay", n:2, short:"Laurent", Wd:86, d:35, cw:27, cd:32.5, chair:"Drew Small", num:"Option 8", eyebrow:"You asked · 5 seats · L with 2 swivels", name:"Laurent 86\" sofa + 2 Drew Small swivels", store:"West Elm sofa · Crate & Barrel chairs",
    dims:"Sofa 86\" × 35\" × 30.75\" h (Laurent comes 76\" to 96\"; depth and height from a Laurent resale listing, because West Elm's own page won't load its specs for me) · chairs 27\" × 32.5\" × 32.5\" h, side by side as the short leg of the L", price:"Sofa from $1,499 (West Elm's price for the 86\" in fabric; leather $1,999 to $2,699) + 2 × $999 = from $3,497",
    links:[["Laurent Sofa (76\" to 96\")","https://www.westelm.com/products/laurent-sofa-h12182/"],["Drew Small Swivel Chair","https://www.crateandbarrel.com/drew-small-swivel-chair/f1008471"],["Laurent Swivel Chair (same-collection alternative; size not published in a form I can read)","https://www.westelm.com/products/laurent-swivel-chair-h13881/"]],
    design:"The Laurent is all soft curves: rounded arms, a pillowy back and a low (30.75\") profile. The Drew Small repeats those curves with its round barrel back, and at 32.5\" tall it sits nearly level with the sofa, so the L reads as one low, sculptural group. Do both in the same ivory bouclé or a close neutral, and let a wood or stone coffee table be the contrast. If you'd rather keep it all West Elm, the Laurent Swivel Chair is the exact match. Check its size in the store before buying, because a chair wider than about 29\" won't spin freely here.",
    why:"Same conversation L as the other swivel picks: the sofa faces the TV, the two chairs sit side by side in the bay with their fronts lined up on the coffee table. Each has a full 360° spin path with an even 2\" gap between paths, to the bay wall and to the sofa, and 10\" from the glass. It keeps the full 36\" walkway to the bar and 30\" to the dining chairs."},
-  {kind:"sectional", group:"Lower priority: sectionals with a chaise", eyebrow:"Lower priority · has a chaise", short:"Aris", name:"Aris 2-piece chaise sectional", links:[["Aris 2-Piece Bench Sectional with Chaise","https://www.crateandbarrel.com/aris-2-piece-chaise-sectional/f1008668"]], design:"One collection. Bench seat with bolster arms, a calm, simple look. Lower priority because of the chaise.", store:"Crate & Barrel",
+  {kind:"sectional", group:"Lower priority: sectionals with a chaise", eyebrow:"Lower priority · has a chaise", short:"Aris", num:"Option 9", name:"Aris 2-piece chaise sectional", links:[["Aris 2-Piece Bench Sectional with Chaise","https://www.crateandbarrel.com/aris-2-piece-chaise-sectional/f1008668"]], design:"One collection. Bench seat with bolster arms, a calm, simple look. Lower priority because of the chaise.", store:"Crate & Barrel",
    Wd:109, D:60.5, d:37.5, cw:36, dims:"109\" × 60.5\", regular depth (43.5\" deep option)", price:"$2,898",
    why:"The chaise sits in the bay where your daybed is now, 12\" off the glass."},
-  {kind:"sectional", eyebrow:"Lower priority · has a chaise", short:"Gather", name:"Gather 2-piece with chaise", links:[["Gather Wood Base 2-Piece Sectional with Chaise","https://www.crateandbarrel.com/gather-wood-base-2-piece-sectional-sofa-with-chaise-lounge/s625165"]], design:"One collection, square track arms on a wood base. Lower priority because of the chaise.", store:"Crate & Barrel",
+  {kind:"sectional", eyebrow:"Lower priority · has a chaise", short:"Gather", num:"Option 10", name:"Gather 2-piece with chaise", links:[["Gather Wood Base 2-Piece Sectional with Chaise","https://www.crateandbarrel.com/gather-wood-base-2-piece-sectional-sofa-with-chaise-lounge/s625165"]], design:"One collection, square track arms on a wood base. Lower priority because of the chaise.", store:"Crate & Barrel",
    Wd:112.5, D:68, d:38, cw:37.5, dims:"112.5\" × 68\", 38\" regular (43\" deep option)", price:"$2,868 on sale (regular $4,098)",
    why:"Square track arms on a wood base, the closest in shape to your cream sofa."},
 ];
@@ -294,6 +295,7 @@ function plan(o){
   if(!E) L(BAY.x0,NORTH_GAP,BAY.x1,NORTH_GAP,{stroke:css("glass"),"stroke-width":.6,"stroke-dasharray":"1.5 2.5"});
   const lab=(x,y,t,anchor="middle",rot=0,size=6.5,fill="muted")=>{const a={x,y,"text-anchor":anchor,"font-size":size,fill:css(fill),"font-family":"JetBrains Mono, monospace"};if(rot)a.transform=`rotate(${rot} ${x} ${y})`;svg.append(el("text",a,t));};
   lab(98,-8,'132" bay window · east');
+  if(o.num) lab(RW+22,-10,o.num,"end",0,8,"ink");
   lab(BAY.x0-6,17,'34"',"middle",-90,5.5); lab(BAY.x1+6,19,'38"',"middle",90,5.5);
   lab(192,BAY.eastStep-4,'40"',"middle",0,5.5);
   lab(RW+10,118,'144" column to kitchen · south windows',"middle",90,5.5);
@@ -388,7 +390,7 @@ const sym={ok:"✓",tight:"~",bad:"!"};
 for(const o of options){
   if(o.group){ const h=document.createElement("h3"); h.className="group"; h.textContent=o.group; grid.append(h); }
   const card=document.createElement("article"); card.className="card"+(o.kind==="current"?" current":"");
-  card.innerHTML=`<div class="head"><div class="eyebrow">${o.eyebrow}</div><h2>${o.name}</h2><div class="store">${o.store}</div></div>`;
+  card.innerHTML=`<div class="head"><div class="eyebrow">${o.eyebrow}</div><h2>${o.num?`<span class="num">${o.num}</span> `:""}${o.name}</h2><div class="store">${o.store}</div></div>`;
   const {svg,g}=plan(o); const pw=document.createElement("div"); pw.className="plan"; pw.append(svg); card.append(pw);
   const lines=o.kind==="empty"?"":checks(o,g).map(c=>`<span class="${c.level==="ok"?"ok":"warn"}">${sym[c.level]} ${c.t}${c.level==="tight"?" (tight)":c.level==="bad"?" (doesn't fit)":""}</span>`).join("");
   const info=document.createElement("div"); info.className="info";
