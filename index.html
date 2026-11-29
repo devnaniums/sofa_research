@@ -64,7 +64,7 @@ dt{color:var(--muted)} dd{margin:0;font-variant-numeric:tabular-nums}
   <div class="notes">
     <h3>Dimensions used, from the 1100 Maxwell plan</h3>
     <ul>
-      <li><b>East side, re-measured Nov 29:</b> the floor-to-ceiling bay window is 132" wide, 35.5" deep on its north side and 38" deep on its south side. North of the bay there is a 13" return, then a 44.5" wall with the HVAC behind it, then a 31.5" step back to the north wall. South of the bay there is a 40" return to the south windows.</li>
+      <li><b>East side, re-measured Nov 29:</b> the floor-to-ceiling bay window is 132" wide, 35.5" deep on its north side and 38" deep on its south side. North of the bay there is a 13" return, then a 44.5" wall with the HVAC behind it, then a 31.5" step back to the north wall. South of the bay there is a 40" return to the south windows, and that return is glass too. Every piece keeps at least 10" from all of the bay glass: the front window and both sides.</li>
       <li>The main room is 31.5" + 13" + 132" + 40" = 216.5" wide, from the north wall below the step to the south windows.</li>
       <li>The 20" column stands in the corner where the bay steps out to the south windows, with 3" gaps on both sides. The south window wall runs 144" from there.</li>
       <li>The north wall runs 236" from the step to the opening into the hall (about 42"). The dashed kitchen line is drawn at the end of the south window run.</li>
@@ -121,12 +121,12 @@ const options = [
    links:[["Barrett II 3-Piece L-Shaped Sectional","https://www.crateandbarrel.com/barrett-ii-3-piece-sectional/s625926"],["Left-arm apartment sofa piece","https://www.crateandbarrel.com/barrett-ii-left-arm-apartment-sofa-sectional-piece/s564994"],["Right-arm apartment sofa piece","https://www.crateandbarrel.com/barrett-ii-right-arm-apartment-sofa-sectional-piece/s563391"]],
    design:"One collection, so it's consistent. Low (30\") and tailored, with slim track arms and a tight profile. It's more crisp and modern than the rounded Contour and reads lighter, so it suits a smaller room. Only 36\" deep, so it isn't a lounge-style sectional.",
    why:"Keeps every rule with room to spare: the full 36\" walkway to the bar, 16\" between its far arm and the bay's south side, and 34.5\" to the dining chairs, the most of any corner sectional. Like the Contour, the TV side is the corner seat plus a 2-seat arm sofa."},
-  {kind:"lsec", A:111.5, B:111.5, D:36, Wd:111.5, farLabel:"Laurent leg 111.5×36 (depth ≈)", tvLabel:"Laurent leg 111.5 overall",
-   num:"Option 2", eyebrow:"Sectional L · you asked · fits with the new measurements", name:"Laurent 3-piece L-shaped wedge (111.5\" × 111.5\")", store:"West Elm",
+  {kind:"lsec", A:111.5, B:111.5, D:36, Wd:111.5, farLabel:"Laurent leg 111.5×36 (depth ≈)", tvLabel:"Laurent leg 111.5 overall", verdict:"Fits, but tight: 33\" walkway to the bar.",
+   num:"Option 2", eyebrow:"Sectional L · you asked · tight walkway", name:"Laurent 3-piece L-shaped wedge (111.5\" × 111.5\")", store:"West Elm",
    dims:"L 111.5\" × 111.5\" × 32\" h, wedge (angled) corner. West Elm doesn't publish the depth in a form I can read, so it's drawn 36\" deep.", price:"$3,497 (listed by a West Elm reseller; West Elm's own page didn't show a price)",
    links:[["Laurent 3-Piece L-Shaped Wedge Sectional","https://www.westelm.com/products/laurent-3-piece-l-shaped-wedge-sectional-h12036/"],["Laurent sofa (76\" to 96\")","https://www.westelm.com/products/laurent-sofa-h12182/"]],
    design:"Soft, rounded bouclé in your store photo, a lovely piece. A wedge corner gives a roomier corner seat but makes the L bigger.",
-   why:"Fits now. With the re-measured bay, the bay leg has 116.5\" between a 36\" walkway and the bay's south side, so the 111.5\" leg clears it by 5\" (drawn 7\" because the TV leg is centered). It leaves exactly 30\" to the dining chairs, the minimum. The depth is my estimate, so confirm it in the store: every extra inch of depth comes out of the bar walkway or the dining gap."},
+   why:"Fits only with a narrower walkway. The bay leg is 111.5\", and keeping 10\" from the bay's south glass leaves 33\" behind it to the bar, below the 36\" you want but above the 30\" minimum. It leaves about 30\" to the dining chairs. The depth is my estimate, so confirm it in the store: every extra inch of depth comes out of the walkway or the dining gap."},
   {kind:"contour", arm:72.5, dp:35.5, cs:35, y0:26, corner:"", armLabel:"72.5×35.5", Wd:107.5, num:"Option 3", eyebrow:"Sectional L · your idea · 5 seats", name:"Contour 3-piece L (107.5\" × 107.5\")", store:"Crate & Barrel",
    dims:"L 107.5\" × 107.5\" × 29.25\" h: left-arm sofa 72.5\" × 35.5\" + corner 35\" × 35\" + right-arm sofa 72.5\" × 35.5\"", price:"$4,997 ($1,799 + $1,399 + $1,799)",
    links:[["Contour 3-Piece L-Shaped Sectional","https://www.crateandbarrel.com/contour-3-piece-l-shaped-sectional-sofa/s134578"],["Left-arm sofa piece","https://www.crateandbarrel.com/contour-left-arm-sofa-sectional-piece/s628919"],["Corner piece","https://www.crateandbarrel.com/contour-corner-chair-sectional-piece/s628920"],["Right-arm sofa piece (sold in the 3-piece set above; its own page didn't load)","https://www.crateandbarrel.com/contour-3-piece-l-shaped-sectional-sofa/s134578"]],
@@ -183,7 +183,7 @@ function geom(o){
     g.extras=[{t:"rect",x:bx,y:SY-13,w:16,h:13,label:"16×13"}];   // nesting tables (measured) in the corner: behind the daybed end, against the sofa   //{t:"rect",x:DBX-19,y:SY-15,w:18,h:14,label:"≈18×14"}];   // acrylic nesting tables behind the corner of the L
   } else if(o.kind==="contour"){
     // 3-piece L: corner in the bay's northwest, one arm sofa facing the TV, the other along the far windows
-    const A=o.arm, Dp=o.dp, K=o.cs, x0=Math.min(NEW_BACK,BAY.x1-2-(A+K)), y0=Math.max(NORTH_GAP, Math.min(CEN_MIN-(K+A/2), DINE_N-30-(K+A)));    // corner K×K + arm A: far arm ends right at the bay's south wall
+    const A=o.arm, Dp=o.dp, K=o.cs, x0=Math.min(NEW_BACK,BAY.x1-10-(A+K)), y0=Math.max(NORTH_GAP, Math.min(CEN_MIN-(K+A/2), DINE_N-30-(K+A)));    // corner K×K + arm A: far arm ends right at the bay's south wall
     g.back=x0; g.y0=y0;
     seat(x0,y0,K,K,"corner 35×35".replace("35×35",`${K}×${K}`).split(" ")[1]);
     seat(x0+K,y0,A,Dp,`arm sofa ${o.armLabel}`);
@@ -193,7 +193,7 @@ function geom(o){
     g.tvY=Math.max(TV_MIN,C-CONSOLE.h/2); g.offset=(g.tvY+CONSOLE.h/2)-C; g.farEnd=x0+K+A;
   } else if(o.kind==="lsec"){
     // corner L sectional: far leg B along the bay windows, TV leg A facing the TV, both D deep, corner in the bay's northwest
-    const A=o.A, B=o.B, D=o.D, x0=Math.min(NEW_BACK, BAY.x1-2-B);       // keep 2" to the bay's south wall; slide toward the bar only if it must
+    const A=o.A, B=o.B, D=o.D, x0=Math.min(NEW_BACK, BAY.x1-10-B);       // keep 10" to the bay's south glass; slide toward the bar only if it must
     g.back=x0;
     const y0=Math.max(NORTH_GAP, Math.min(CEN_MIN-(D+A)/2, DINE_N-30-A));  // center the TV on the open seat run, keep 30" to dining if possible
     seat(x0,y0,B,D,o.farLabel||`${B}" leg`);
@@ -223,7 +223,7 @@ function geom(o){
     const r=Math.hypot(o.cw,o.cd)/2, front=bx+o.d, cy=NORTH_GAP+r;
     let centers;
     if(o.n===1){ centers=[[front+CT_GAP+10,cy]]; }
-    else { const gap=2; g.chairGap=gap; const ctc=front+CT_GAP+10; const c2=Math.min(BAY.x1-gap-r, ctc+r+gap/2); centers=[[c2-2*r-gap,cy],[c2,cy]]; }   // L: chairs side by side, fronts aligned, 2" between spin paths, the pair centered on the coffee table (never closer than 2" to the bay's south side)
+    else { const gap=2; g.chairGap=gap; const ctc=front+CT_GAP+10; const c2=Math.min(BAY.x1-10-r, ctc+r+gap/2); centers=[[c2-2*r-gap,cy],[c2,cy]]; }   // L: chairs side by side, fronts aligned, 2" between spin paths, the pair centered on the coffee table (never closer than 2" to the bay's south side)
     const need=(dx,clear)=>dx>=clear?-Infinity:Math.sqrt(clear*clear-dx*dx);
     let minTop=NORTH_GAP;
     centers.forEach(([cx,cy])=>{ minTop=Math.max(minTop, cy+need(Math.max(0,cx-front),r+2));          // sofa clears the spin
@@ -255,11 +255,11 @@ function checks(o,g){
   add("Seat front to TV console",CONSOLE.x-g.front,lv(CONSOLE.x-g.front,80,60));
   add("TV console to corner pillar",g.tvY-PIL,lv(g.tvY-PIL,12,12));
   if(o.kind==="sectional") add("Chaise end to south step / column",Math.min(BAY.x1,COL.cx-COL.r)-(g.back+o.D),lv(Math.min(BAY.x1,COL.cx-COL.r)-(g.back+o.D),18,6));
-  if(o.kind==="L"||o.kind==="contour"||o.kind==="lsec"){ add("Far piece to bay side wall",BAY.x1-g.farEnd,lv(BAY.x1-g.farEnd,2,0)); add("Sofa center to TV center (off by)",Math.abs(g.offset),Math.abs(g.offset)<=8?"ok":"tight"); }
+  if(o.kind==="L"||o.kind==="contour"||o.kind==="lsec"){ add("Far piece to the bay's south glass",BAY.x1-g.farEnd,BAY.x1-g.farEnd>=10?"ok":"bad"); add("Sofa center to TV center (off by)",Math.abs(g.offset),Math.abs(g.offset)<=8?"ok":"tight"); }
   if(g.spins.length){
     const toSofa=Math.min(...g.spins.map(s=>rectDist(g.sofa,s.cx,s.cy)-s.r)), toTable=Math.min(...g.spins.map(s=>rectDist(g.ct,s.cx,s.cy)-s.r));
     add("Chair spin to sofa",toSofa,lv(toSofa,2,0)); add("Chair spin to coffee table",toTable,lv(toTable,3,0));
-    const s2=g.spins[g.spins.length-1]; add("Chair spin to bay's south side",BAY.x1-(s2.cx+s2.r),lv(BAY.x1-(s2.cx+s2.r),2,0));
+    const s2=g.spins[g.spins.length-1]; add("Chair spin to the bay's south glass",BAY.x1-(s2.cx+s2.r),lv(BAY.x1-(s2.cx+s2.r),10,10));
     if(g.spins.length===2) add("Chair spin to chair spin",g.spins[1].cx-g.spins[0].cx-2*g.spins[0].r,lv(g.spins[1].cx-g.spins[0].cx-2*g.spins[0].r,2,0));
     add("Chair spin to windows",g.spins[0].cy-g.spins[0].r,lv(g.spins[0].cy-g.spins[0].r,10,10));
     add("Sofa center to TV center (off by)",Math.abs(g.offset),Math.abs(g.offset)<=8?"ok":"tight");
@@ -288,7 +288,7 @@ function plan(o){
   const w=1.75, gl=1.5;
   L(BAY.x0,-gl,BAY.x1,-gl,win);                     // 132" east window
   L(BAY.x0-gl,0,BAY.x0-gl,BAY.nDepth,win); L(HV,BAY.nDepth-w,BAY.x0,BAY.nDepth-w,wall); L(HV-w,BAY.nDepth,HV-w,BAY.westStep,wall); L(HV,BAY.westStep-w,0,BAY.westStep-w,wall);
-  L(BAY.x1+gl,0,BAY.x1+gl,BAY.eastStep,win); L(BAY.x1,BAY.eastStep-w,RW,BAY.eastStep-w,wall);
+  L(BAY.x1+gl,0,BAY.x1+gl,BAY.eastStep,win); L(BAY.x1,BAY.eastStep-gl,RW,BAY.eastStep-gl,win);   // the 40" return south of the bay is glass too
   L(RW+gl,BAY.eastStep,RW+gl,KLINE,win); L(RW+gl,KLINE,RW+gl,333,win); L(RW+w,333,RW+w,SOUTH,wall);
   L(-w,BAY.westStep,-w,BAY.westStep+236,wall); L(-w,BAY.westStep+236+42,-w,SOUTH,wall); L(0,SOUTH+w,RW,SOUTH+w,wall);   // 236" solid north wall, then the opening to the hall
   svg.append(el("circle",{cx:COL.cx,cy:COL.cy,r:COL.r,fill:css("wall")}));
@@ -301,7 +301,7 @@ function plan(o){
   lab((BAY.x0+BAY.x1)/2,-8,'132" bay window · east');
   if(o.num) lab(RW+22,-10,o.num,"end",0,8,"ink");
   lab(BAY.x0-6,18,'35.5"',"middle",-90,5.5); lab(BAY.x1+6,19,'38"',"middle",90,5.5);
-  lab(BAY.x1+20,BAY.eastStep-4,'40"',"middle",0,5.5);
+  lab(RW-12,BAY.eastStep-10,'40" window',"middle",0,5.5);
   lab(RW+10,118,'144" column to kitchen · south windows',"middle",90,5.5);
   lab(RW+10,270,"kitchen windows · south","middle",90); lab(-12,-8,"↑ E","middle",0,6.5,"ink");
   lab(-9,BAY.westStep+118,'236" north wall (step to hall opening)',"middle",-90,5.5);
